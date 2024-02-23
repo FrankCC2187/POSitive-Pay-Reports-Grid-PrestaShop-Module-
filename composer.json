@@ -1,0 +1,38 @@
+{
+    "type": "prestashop-module",
+    "name": "prestashop/positivepayment",
+    "description": "PrestaShop module positivepayment",
+    "homepage": "https://github.com/PrestaShop/positivepayment",
+    "license": "AFL-3.0",
+    "authors": [
+        {
+            "name": "PrestaShop SA",
+            "email": "contact@prestashop.com"
+        }
+    ],
+    "config": {
+        "platform": {
+            "php": "5.6.0"
+        },
+        "preferred-install": "dist",
+        "classmap-authoritative": true,
+        "optimize-autoloader": true,
+        "sort-packages": true,
+        "prepend-autoloader": false
+    },
+    "autoload": {
+        "classmap": [
+            "controllers",
+            "positivepayment.php"
+        ]
+    },
+    "scripts": {
+        "set-license-header": [
+            "@php ./vendor/bin/header-stamp --license=\"assets/afl.txt\" --exclude=\".github,vendor\""
+        ]
+    },
+    "require-dev": {
+        "prestashop/php-dev-tools": "~3.0"
+    },
+    "author": "PrestaShop"
+}
