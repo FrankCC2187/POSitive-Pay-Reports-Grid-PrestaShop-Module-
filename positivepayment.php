@@ -67,8 +67,8 @@ class PositivePayment extends PaymentModule
 
         parent::__construct();
 
-        $this->displayName = $this->l('Payment Example');
-        $this->description = $this->l('Description of Payment Example');
+        $this->displayName = $this->l('POSitive Payment Module');
+        $this->description = $this->l('Sets up module to enable and receive POSitive Payment');
     }
 
     /**
@@ -531,7 +531,7 @@ class PositivePayment extends PaymentModule
     {
         $externalOption = new PaymentOption();
         $externalOption->setModuleName($this->name);
-        $externalOption->setCallToActionText($this->l('Pay external'));
+        $externalOption->setCallToActionText($this->l('Pay with POSitive Pay'));
         $externalOption->setAction($this->context->link->getModuleLink($this->name, 'external', [], true));
         $externalOption->setInputs([
             'token' => [
