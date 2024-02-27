@@ -34,30 +34,9 @@ class AdminConfigurePositivePaymentController extends ModuleAdminController
         $this->fields_options = [
             $this->module->name => [
                 'fields' => [
-                    PositivePayment::CONFIG_PO_OFFLINE_ENABLED => [
-                        'type' => 'bool',
-                        'title' => $this->l('Allow to pay with offline method'),
-                        'validation' => 'isBool',
-                        'cast' => 'intval',
-                        'required' => false,
-                    ],
                     PositivePayment::CONFIG_PO_EXTERNAL_ENABLED => [
                         'type' => 'bool',
                         'title' => $this->l('Allow to pay with external method'),
-                        'validation' => 'isBool',
-                        'cast' => 'intval',
-                        'required' => false,
-                    ],
-                    PositivePayment::CONFIG_PO_EMBEDDED_ENABLED => [
-                        'type' => 'bool',
-                        'title' => $this->l('Allow to pay with embedded method'),
-                        'validation' => 'isBool',
-                        'cast' => 'intval',
-                        'required' => false,
-                    ],
-                    PositivePayment::CONFIG_PO_BINARY_ENABLED => [
-                        'type' => 'bool',
-                        'title' => $this->l('Allow to pay with binary method'),
                         'validation' => 'isBool',
                         'cast' => 'intval',
                         'required' => false,

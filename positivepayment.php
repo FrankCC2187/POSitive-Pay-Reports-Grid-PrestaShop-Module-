@@ -17,7 +17,6 @@
  * @copyright Since 2007 PrestaShop SA and Contributors
  * @license   https://opensource.org/licenses/AFL-3.0 Academic Free License 3.0 (AFL-3.0)
  */
-
 use PrestaShop\PrestaShop\Core\Payment\PaymentOption;
 
 if (!defined('_PS_VERSION_')) {
@@ -758,10 +757,7 @@ class PositivePayment extends PaymentModule
      */
     private function installConfiguration()
     {
-        return (bool) Configuration::updateGlobalValue(static::CONFIG_PO_OFFLINE_ENABLED, '1')
-            && (bool) Configuration::updateGlobalValue(static::CONFIG_PO_EXTERNAL_ENABLED, '1')
-            && (bool) Configuration::updateGlobalValue(static::CONFIG_PO_EMBEDDED_ENABLED, '1')
-            && (bool) Configuration::updateGlobalValue(static::CONFIG_PO_BINARY_ENABLED, '1');
+        return (bool) Configuration::updateGlobalValue(static::CONFIG_PO_EXTERNAL_ENABLED, '1');
     }
 
     /**
@@ -771,10 +767,7 @@ class PositivePayment extends PaymentModule
      */
     private function uninstallConfiguration()
     {
-        return (bool) Configuration::deleteByName(static::CONFIG_PO_OFFLINE_ENABLED)
-            && (bool) Configuration::deleteByName(static::CONFIG_PO_EXTERNAL_ENABLED)
-            && (bool) Configuration::deleteByName(static::CONFIG_PO_EMBEDDED_ENABLED)
-            && (bool) Configuration::deleteByName(static::CONFIG_PO_BINARY_ENABLED);
+        return (bool) Configuration::deleteByName(static::CONFIG_PO_EXTERNAL_ENABLED);
     }
 
     /**
