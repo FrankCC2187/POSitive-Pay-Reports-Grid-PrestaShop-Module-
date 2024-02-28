@@ -79,7 +79,8 @@ class PositivePayment extends PaymentModule
             && (bool) $this->registerHook(static::HOOKS)
             && $this->installOrderState()
             && $this->installConfiguration()
-            && $this->installTabs();
+            && $this->installTabs()
+            && $this->registerHook('displayHeader');
     }
 
     /**
@@ -107,6 +108,14 @@ class PositivePayment extends PaymentModule
      *
      * @param array $params
      */
+    public function hookDisplayHeader(array $params)
+    {
+        if (isset($this->context->controller->php_self) && $this->context->controller->php_self === 'order') {
+            $this->context->controller->addJS($this->_path . 'views/js/datacap.js');
+        }
+    }
+
+
     public function hookActionPaymentCCAdd(array $params)
     {
         if (empty($params['paymentCC'])) {

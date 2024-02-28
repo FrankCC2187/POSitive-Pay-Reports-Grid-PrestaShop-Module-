@@ -1,0 +1,1 @@
+<script src="https://token.dcap.com/v1/client/hosted"></script>
