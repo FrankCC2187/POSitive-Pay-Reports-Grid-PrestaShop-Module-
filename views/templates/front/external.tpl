@@ -20,6 +20,33 @@
 {extends "$layout"}
 
 {block name="content"}
+
+<script src="https://token.dcap.com/v1/client/hosted"></script>
+<iframe id="token-iframe" frameborder="0"></iframe>
+<input type="hidden" id="token" />
+
+<script>
+  console.log('hit script');
+  var tokenCallback = function(response) {
+          if (response.Error)
+          {
+            alert("Token error: " + response.Error);
+            console.log('hit script');
+          }
+          else
+          {
+            console.log('got token');
+            var token = response.Token;
+            document.getElementById("token").value = token;
+          }
+        }
+
+  console.log(DatacapHostedWebToken);
+  DatacapHostedWebToken.init(document.getElementById("token").value, 'token-iframe', tokenCallback);
+</script>
+
+<input type="button" onclick="DatacapHostedWebToken.requestToken()" value="Submit" />
+
   <section id="positivepayment-external" class="card card-block mb-2">
     <p>{l s='This page simulate an external payment gateway test page : Order will be created with OrderState "Remote payment accepted".' mod='positivepayment'}</p>
     <form action="{$action}" method="post" class="form-horizontal mb-1">
