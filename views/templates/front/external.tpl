@@ -21,9 +21,12 @@
 
 {block name="content"}
   <section id="positivepayment-external" class="card card-block mb-2">
-    <p>{l s='This page simulate an external payment gateway : Order will be created with OrderState "Remote payment accepted".' mod='positivepayment'}</p>
+    <p>{l s='This page simulate an external payment gateway test page : Order will be created with OrderState "Remote payment accepted".' mod='positivepayment'}</p>
     <form action="{$action}" method="post" class="form-horizontal mb-1">
       <div class="text-sm-center">
+        <button type="cancel" class="btn btn-secondary">
+          {l s='Cancel'}
+        </button>
         <button type="submit" class="btn btn-primary">
           {l s='Pay' mod='positivepayment'}
         </button>
