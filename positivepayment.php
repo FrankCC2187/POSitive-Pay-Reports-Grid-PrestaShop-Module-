@@ -79,8 +79,7 @@ class PositivePayment extends PaymentModule
             && (bool) $this->registerHook(static::HOOKS)
             && $this->installOrderState()
             && $this->installConfiguration()
-            && $this->installTabs()
-            && $this->registerHook('displayHeader');
+            && $this->installTabs();
     }
 
     /**
