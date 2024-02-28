@@ -41,8 +41,9 @@
           }
         }
 
-  console.log(DatacapHostedWebToken);
-  DatacapHostedWebToken.init(document.getElementById("token").value, 'token-iframe', tokenCallback);
+  console.log(document.getElementById("token").value);
+  var customCSS = ".card-data { background-color: #ADD8E6; color: white; }";
+  DatacapHostedWebToken.init(document.getElementById("token").value, 'token-iframe', tokenCallback, customCSS);
 </script>
 
 <input type="button" onclick="DatacapHostedWebToken.requestToken()" value="Submit" />
