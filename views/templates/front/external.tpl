@@ -120,14 +120,15 @@ html, body, .container-table {
                               </div>
                               <div class="row" style="margin-top:20px;">
                                   <div class="col-xs-12">
-                                      <button id="pay_button" class="btn btn-success btn-lg btn-block" type="button" onclick="tokenize('payment_form'); this.disabled=true;">Submit Payment</button>
+                                    <button id="submitPayment" hidden type="submit" class="btn btn-primary">
+                                        {l s='Pay' mod='positivepayment'}
+                                      </button>
+                                      <button id="pay_button" class="btn btn-success btn-lg btn-block" type="button" onclick="tokenize('payment_form'); this.disabled=true;"><b>Submit Payment</b></button>
                                   </div>
                               </div>
                               <div class="row">
                                   <div class="col-xs-12">
-                                      <h3>Token: </h3>
-                                      <p class="payment-errors text-center" id="payment_errors"></p>
-                                      <p class="text-center" style="word-break: break-all;" id="payment_token_text"></p>
+                                      <p id="payment_errors" class="payment-errors text-center" style="font-weight: bold;color: red;padding: 8px 8px;margin-top: 2px;text-align: center;"></p>
                                   </div>
                               </div>
                       </div>
@@ -142,7 +143,6 @@ html, body, .container-table {
 <script>
     // Tokenization Callback
     var tokenCallback = function(response) {
-        document.getElementById("payment_token_text").innerHTML = "";
       if (response.Error) {
         // Handle tokenization errors
         var error = response.Error;
@@ -152,10 +152,11 @@ html, body, .container-table {
       else {
         var token = response.Token;
         // Add token to payment form control
-        document.getElementById("payment_token_text").innerHTML = token;
         document.getElementById('pay_button').disabled = false;
         // Submit payment form
         //document.getElementById("payment_form").submit();
+        var submitButton = document.getElementById("submitPayment");
+        submitButton.click();
       }
     }
     // Function to call for tokenization

@@ -30,19 +30,6 @@ class PositivePaymentExternalModuleFrontController extends ModuleFrontController
      */
     public function postProcess()
     {
-
-        $this->logInfo('postProcess');
-        // if (false === $this->ProcessPayment()) {
-        //     Tools::redirect($this->context->link->getPageLink(
-        //         'order',
-        //         true,
-        //         (int) $this->context->language->id,
-        //         [
-        //             'step' => 1,
-        //         ]
-        //     ));
-        // }
-
         if (false === $this->checkIfContextIsValid() || false === $this->checkIfPaymentOptionIsAvailable()) {
             Tools::redirect($this->context->link->getPageLink(
                 'order',
@@ -120,50 +107,5 @@ class PositivePaymentExternalModuleFrontController extends ModuleFrontController
         }
 
         return false;
-    }
-
-    /**
-     * Proces main functions
-     *
-     * @return bool
-     */
-    private function ProcessPayment()
-    {
-        //$cardNumber = Tools::getValue('cardNumber');
-        //$cardBrand = Tools::getValue('cardBrand');
-        //$cardHolder = Tools::getValue('cardHolder');
-        //$cardExpiration = Tools::getValue('cardExpiration');
-    
-        //$valid = DatacapWebToken.validateCardNumber("4242424242424242");
-        //<script type="text/javascript">
-         //   console.log('test');
-         //   console.log(DatacapWebToken.validateCardNumber("4242424242424242"));
-         //   var validCard = DatacapWebToken.validateCardNumber("4242424242424242");
-        //</script>
-
-        //echo "<script>console.log('Debug Objects: test' );</script>";
-
-        // echo "<script>
-        //         var testResult = DatacapWebToken.validateCardNumber('4242424242424242');
-        //         console.log('parsed: ' + testResult);
-        //         console.log('test-log');</script>";
-
-        return true;
-    }
-
-    // Function to log info messages
-    protected function logInfo($message)
-    {
-        if (class_exists('PrestaShopLogger')) {
-            PrestaShopLogger::addLog($message, 1, null, 'PositivePayment', 1);
-        }
-    }
-
-    function debug_to_console($data) {
-        $output = $data;
-        if (is_array($output))
-            $output = implode(',', $output);
-
-        echo "<script>console.log('Debug Objects: " . $output . "' );</script>";
     }
 }
