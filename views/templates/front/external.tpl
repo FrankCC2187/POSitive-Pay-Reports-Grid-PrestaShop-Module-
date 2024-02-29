@@ -80,7 +80,7 @@ html, body, .container-table {
                           <div class="row display-tr">
                               <div style="width: auto;">
                           <div style="float:left;"><h2 class="panel-title display-td" style="">Payment Details</h2></div>
-                          <div style="width: auto;float:right;"><img class="img-responsive pull-right" src="/modules/positivepayment/views/img/accepted.png" style="width: 152px;"></div>
+                          <div style="width: auto;float:right;"><img class="img-responsive pull-right" src="https://storage.googleapis.com/shared-prod/AcceptedMethods.png" style="width: 152px;"></div>
                         </div>
                         <div style="clear: both;"></div>
                         </div>
@@ -93,7 +93,7 @@ html, body, .container-table {
                                           <div class="input-group">
                                               <input type="tel" class="form-control" data-token="card_number" placeholder="Valid Card Number" style="height: 42px;" required autofocus />
                                               <input type="hidden" id="payment_token" />
-                                              <span class="input-group-addon"><span class="material-icons">credit_card</span></span>
+                                              <span class="input-group-addon" style="width:50px"><span class="material-icons">credit_card</span></span>
                                           </div>
                                       </div>
                                   </div>

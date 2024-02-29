@@ -548,7 +548,7 @@ class PositivePayment extends PaymentModule
             ],
         ]);
         $externalOption->setAdditionalInformation($this->context->smarty->fetch('module:positivepayment/views/templates/front/paymentOptionExternal.tpl'));
-        $externalOption->setLogo(Media::getMediaPath(_PS_MODULE_DIR_ . $this->name . '/views/img/option/external.png'));
+        $externalOption->setLogo(Media::getMediaPath(_PS_MODULE_DIR_ . $this->name . '/views/img/option/positive_log_color.svg'));
 
         return $externalOption;
     }
