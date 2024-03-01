@@ -18,28 +18,27 @@
  *}
 
 {extends "$layout"}
-
 {block name="content"}
   <section id="positivepayment-external">
     <form id="payment_form" action="{$action}" method="post" class="form-horizontal mb-1">
       <div class="container container-table">
           <div class="row vertical-center-row" style="padding-top: 25px; width: 100%; display: flex; justify-content: center;">
-              <div class="col-xs-8 col-md-4 col-md-offset-4">
-                  <div class="panel panel-default card-data">
-                      <div class="panel-heading display-table">
-                          <div class="row display-tr">
+              <div class="col-xs-8 col-md-4 col-md-offset-4" style="border-style: solid; border-width: thin; background-color: #f5f5f5; border-color: #ddd; padding: 0px;border-radius: 10px;">
+                  <div class="panel panel-default credit-card-box" style="background: white;border-radius: 10px;">
+                      <div class="panel-heading display-table" style="color: #333;background-color: #cfcccc;border-color: #cfcccc;border-style: solid;border-radius: 10px 10px 0px 0px;">
+                          <div class="row display-tr" style="padding-top: 10px;">
                               <div style="width: auto;">
-                          <div style="float:left;"><h2 class="panel-title display-td" style="">Payment Details</h2></div>
-                          <div style="width: auto;float:right;"><img class="img-responsive pull-right" src="https://storage.googleapis.com/shared-prod/AcceptedMethods.png" style="width: 152px;"></div>
+                          <div style="float:left;padding-left: 20px;padding-top: 6px;"><h2 class="panel-title display-td" style="">Payment Details</h2></div>
+                          <div style="width: auto;float:right;padding-right: 14px;padding-bottom: 8px;"><img class="img-responsive pull-right" src="https://storage.googleapis.com/shared-prod/AcceptedMethods.png" style="width: 152px;"></div>
                         </div>
                         <div style="clear: both;"></div>
                         </div>
                       </div>
                       <div class="panel-body" style="padding-top: 20px;">
-                              <div class="row">
+                              <div class="row" style="padding: 10px;">
                                   <div class="col-xs-12">
                                       <div class="form-group">
-                                          <label for="cardNumber">Card Number</label>
+                                          <label for="cardNumber"><b>Card Number</b></label>
                                           <div class="input-group">
                                               <input type="tel" class="form-control" data-token="card_number" placeholder="Valid Card Number" style="height: 42px;" required autofocus />
                                               <input type="hidden" id="payment_token" />
@@ -48,27 +47,27 @@
                                       </div>
                                   </div>
                               </div>
-                              <div class="row">
+                              <div class="row" style="padding: 10px 20px 10px;">
                                 <div class="col-xs-4 col-md-4">
                                     <div class="form-group">
-                                        <label>Exp Month</label>
+                                        <label><b>Exp Month</b></label>
                                         <input type="tel" class="form-control" data-token="exp_month" placeholder="MM" maxlength="2" required />
                                     </div>
                                 </div>
                                   <div class="col-xs-4 col-md-4">
                                       <div class="form-group">
-                                          <label>Exp Year</label>
+                                          <label><b>Exp Year</b></label>
                                           <input type="tel" class="form-control" data-token="exp_year" placeholder="YYYY" maxlength="4" required />
                                       </div>
                                   </div>
                                   <div class="col-xs-4 col-md-4 pull-right">
                                       <div class="form-group">
-                                          <label>CVV Code</label>
+                                          <label><b>CVV Code</b></label>
                                           <input type="tel" class="form-control" data-token="cvv" placeholder="CVV" maxlength="4" required />
                                       </div>
                                   </div>
                               </div>
-                              <div class="row" style="margin-top:20px;">
+                              <div class="row" style="padding: 10px; margin-top:20px;">
                                   <div class="col-xs-12">
                                     <button id="submitPayment" hidden type="submit" class="btn btn-primary">
                                         {l s='Pay' mod='positivepayment'}
@@ -76,7 +75,7 @@
                                       <button id="pay_button" class="btn btn-success btn-lg btn-block" type="button" onclick="tokenize('payment_form'); this.disabled=true;"><b>Submit Payment</b></button>
                                   </div>
                               </div>
-                              <div class="row">
+                              <div class="row" style="padding: 10px;">
                                   <div class="col-xs-12">
                                       <p id="payment_errors" class="payment-errors text-center" style="font-weight: bold;color: red;padding: 8px 8px;margin-top: 2px;text-align: center;"></p>
                                   </div>
@@ -89,13 +88,13 @@
     </form>
   </section>
   
-<script src="https://token-cert.dcap.com/v1/client"></script>
+<script src="/modules/positivepayment/views/js/datacap.js"></script>
 <script>
     // Tokenization Callback
     var tokenCallback = function(response) {
       if (response.Error) {
         // Handle tokenization errors
-        var error = response.Error;
+        var error = response.Error.split(':[').pop().split(']')[0];
         document.getElementById('payment_errors').innerHTML = error;
         document.getElementById('pay_button').disabled = false;
       }
