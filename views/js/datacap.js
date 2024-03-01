@@ -74,7 +74,7 @@ DatacapWebToken.requestToken = function(n, t, i) {
     u.onreadystatechange = function() {
         if (u.readyState === 4) {
             if (u.status !== 200) {
-                r.Error = u.responseText;
+                r.Error = u.responseText.split(':[').pop().split(']')[0].replace(/['"]+/g,'').split(',');
                 i(r);
                 return
             }
