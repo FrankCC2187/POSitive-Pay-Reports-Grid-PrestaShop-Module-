@@ -50,7 +50,7 @@ class PositivePayment extends PaymentModule
         $this->name = 'positivepayment';
         $this->tab = 'payments_gateways';
         $this->version = '2.0.0';
-        $this->author = 'PrestaShop';
+        $this->author = 'POSitive Technology';
         $this->currencies = true;
         $this->currencies_mode = 'checkbox';
         $this->ps_versions_compliancy = [
@@ -79,6 +79,7 @@ class PositivePayment extends PaymentModule
             && (bool) $this->registerHook(static::HOOKS)
             && $this->installOrderState()
             && $this->installConfiguration()
+            && $this->registerHook('displayHeader')
             && $this->installTabs();
     }
 
@@ -90,6 +91,7 @@ class PositivePayment extends PaymentModule
         return (bool) parent::uninstall()
             && $this->deleteOrderState()
             && $this->uninstallConfiguration()
+            && $this->registerHook('displayHeader')
             && $this->uninstallTabs();
     }
 
@@ -109,11 +111,13 @@ class PositivePayment extends PaymentModule
      */
     public function hookDisplayHeader(array $params)
     {
-        if (isset($this->context->controller->php_self) && $this->context->controller->php_self === 'order') {
-            $this->context->controller->addJS($this->_path . 'views/js/datacap.js');
-        }
+            $this->context->controller->addCSS($this->_path.'views/css/positivepayment.css', 'all');
+            
     }
-
+    /**
+     * This hook is used to register our CSS stylesheet and add it to the FO pages
+     */
+    
 
     public function hookActionPaymentCCAdd(array $params)
     {

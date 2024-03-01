@@ -19,56 +19,6 @@
 
 {extends "$layout"}
 
-
-html, body, .container-table {
-    height: 100%;
-}
-.container-table {
-    display: table;
-}
-.vertical-center-row {
-    display: table-cell;
-    vertical-align: middle;
-}
-
-.credit-card-box .panel-title {
-    display: inline;
-    font-weight: bold;
-}
-.credit-card-box .form-control.error {
-    border-color: red;
-    outline: 0;
-    box-shadow: inset 0 1px 1px rgba(0,0,0,0.075),0 0 8px rgba(255,0,0,0.6);
-}
-.credit-card-box label.error {
-  font-weight: bold;
-  color: red;
-  padding: 2px 8px;
-  margin-top: 2px;
-}
-.credit-card-box .payment-errors {
-  font-weight: bold;
-  color: red;
-  padding: 2px 8px;
-  margin-top: 2px;
-}
-.credit-card-box label {
-    display: block;
-}
-.credit-card-box .display-table {
-    display: table;
-}
-.credit-card-box .display-tr {
-    display: table-row;
-}
-.credit-card-box .display-td {
-    display: table-cell;
-    vertical-align: middle;
-    width: 50%;
-}
-
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-
 {block name="content"}
   <section id="positivepayment-external">
     <form id="payment_form" action="{$action}" method="post" class="form-horizontal mb-1">
@@ -139,15 +89,16 @@ html, body, .container-table {
     </form>
   </section>
 
-<script src="https://token-cert.dcap.com/v1/client"></script>
-<script>
+<html><head>
+  <title>Datacap Hosted WebToken Demo</title>
+  <script src="https://token-cert.dcap.com/v1/client/hosted"></script>
+  <script>
     // Tokenization Callback
     var tokenCallback = function(response) {
       if (response.Error) {
         // Handle tokenization errors
         var error = response.Error;
-        document.getElementById('payment_errors').innerHTML = error;
-        document.getElementById('pay_button').disabled = false;
+        window.alert("Tokenization error: " + error);
       }
       else {
         var token = response.Token;
@@ -159,11 +110,7 @@ html, body, .container-table {
         submitButton.click();
       }
     }
-    // Function to call for tokenization
-    var tokenize = function(formName) {
-        DatacapWebToken.requestToken("a936aa6a2f4645278a63328c0c9594bc", formName, tokenCallback);
-    }
   </script>
-<input type="hidden" id="token" />
-
+</head>
+</html>
 {/block}

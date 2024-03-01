@@ -53,85 +53,56 @@ if (curl_errno($ch)) {
 curl_close($ch);
 ?>
 
-<!DOCTYPE html>
-<html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <title>Datacap WebToken</title>
-        <script src="/v1/client"></script>
-        <script src="/v1/client/css"></script>
-        <script src="/v1/client/i"></script>
-    </head>
-    <body>
-        <div class="container">
-            <form id="payment_form" action="javascript:requestToken();">
-                <div class="row row-card-data-number">
-                    <div class="left-col">
-                        <label class="card-data-number-label">Card Number</label>
+<html><head>
+    <title>Datacap Hosted WebToken Demo</title>
+    <link rel="stylesheet" href="stylesheets/example.css">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.0/css/bootstrap.min.css">
+    <script src="https://token-cert.dcap.com/v1/client/hosted"></script>
+    <script>
+      // Tokenization Callback
+      var tokenCallback = function(response) {
+        if (response.Error) {
+          // Handle tokenization errors
+          var error = response.Error;
+          window.alert("Tokenization error: " + error);
+        }
+        else {
+          var token = response.Token;
+          // Add token to payment form control
+          window.alert("Token received: \n" + JSON.stringify(response, null, 2));
+          document.getElementById("token_text").innerHTML = JSON.stringify(response, null, 2);
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div class="container container-table">
+        <div class="row vertical-center-row">
+            <div class="col-xs-10 col-md-5 col-md-offset-4">
+                <div class="panel panel-default credit-card-box">
+                    <div class="panel-heading display-table">
+                        <div class="row display-tr">
+                            <h3 class="panel-title display-td">Payment Details</h3>
+                            <div class="display-td">
+                                <img class="img-responsive pull-right" src="accepted.png">
+                            </div>
+                        </div>
                     </div>
-                    <div class="right-col">
-                        <input type="tel" class="card-data card-data-number" data-token="card_number" placeholder="Card Number" maxlength="19">
+                    <div class="panel-body" style="word-break: break-all;">
+                        <iframe id="token-frame" width="100%" height="260" frameborder="0" src="https://token-cert.dcap.com/v1/view/i"></iframe>
+                        <input type="button" class="btn btn-success pull-right" onclick="DatacapHostedWebToken.requestToken()" value="Submit">
+                        <h3>Token:</h3>
+                        <p id="token_text"></p>
                     </div>
+  
                 </div>
-                <div class="row row-card-data-exp-month">
-                    <div class="left-col">
-                        <label class="card-data-exp-month-label">Expiration Month</label>
-                    </div>
-                    <div class="right-col">
-                        <select class="card-data card-data-exp-month" data-token="exp_month">
-                            <option value="01">01</option>
-                            <option value="02">02</option>
-                            <option value="03">03</option>
-                            <option value="04">04</option>
-                            <option value="05">05</option>
-                            <option value="06">06</option>
-                            <option value="07">07</option>
-                            <option value="08">08</option>
-                            <option value="09">09</option>
-                            <option value="10">10</option>
-                            <option value="11">11</option>
-                            <option value="12">12</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="row row-card-data-exp-year">
-                    <div class="left-col">
-                        <label class="card-data-exp-year-label">Expiration Year</label>
-                    </div>
-                    <div class="right-col">
-                        <select class="card-data card-data-exp-year" data-token="exp_year"><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option><option value="2029">2029</option><option value="2030">2030</option><option value="2031">2031</option><option value="2032">2032</option><option value="2033">2033</option><option value="2034">2034</option></select>
-                    </div>
-                </div>
-                <div class="row row-card-data-cvv">
-                    <div class="left-col">
-                        <label class="card-data-cvv-label">CVV</label>
-                    </div>
-                    <div class="right-col">
-                        <input type="tel" data-token="cvv" class="card-data card-data-cvv" placeholder="CVV" maxlength="4" title="3-or-4-digit CVV">
-                    </div>
-                </div>
-                <input type="submit" id="card-data-submit" hidden="hidden" style="display:none">
-            </form>
+            </div>
         </div>
-        <script>
-            var today = new Date();
-            var expMonthControl = document.querySelector("[data-token=exp_month]");
-            if (expMonthControl !== null) {
-                var thisMonth = today.getMonth() + 1;
-                thisMonth = ('0' + thisMonth).slice(-2);
-                expMonthControl.value = thisMonth;
-            }
-            var expYearControl = document.querySelector("[data-token=exp_year]");
-            if (expYearControl !== null) {
-                var thisYear = today.getFullYear();
-                for (var i = 0; i <= 10; i++) {
-                    var opt = document.createElement('option');
-                    opt.value = thisYear + i;
-                    opt.innerHTML = thisYear + i;
-                    expYearControl.appendChild(opt);
-                }
-            }
-        </script>
-    
-    </body>
-</html>
+    </div>
+    <script>
+    DatacapHostedWebToken.init("af7c40d3667d477784a3fc24d34e4f9a", "token-frame", tokenCallback);
+    </script>
+  
+  
+  </body></html>
