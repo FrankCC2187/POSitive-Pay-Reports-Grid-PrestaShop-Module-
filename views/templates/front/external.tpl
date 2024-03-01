@@ -94,7 +94,7 @@
     var tokenCallback = function(response) {
       if (response.Error) {
         // Handle tokenization errors
-        var error = response.Error.split(':[').pop().split(']')[0];
+        var error = response.Error.join('<br />');
         document.getElementById('payment_errors').innerHTML = error;
         document.getElementById('pay_button').disabled = false;
       }
