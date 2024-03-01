@@ -88,17 +88,16 @@
       </div>
     </form>
   </section>
-
-<html><head>
-  <title>Datacap Hosted WebToken Demo</title>
-  <script src="https://token-cert.dcap.com/v1/client/hosted"></script>
-  <script>
+  
+<script src="https://token-cert.dcap.com/v1/client"></script>
+<script>
     // Tokenization Callback
     var tokenCallback = function(response) {
       if (response.Error) {
         // Handle tokenization errors
         var error = response.Error;
-        window.alert("Tokenization error: " + error);
+        document.getElementById('payment_errors').innerHTML = error;
+        document.getElementById('pay_button').disabled = false;
       }
       else {
         var token = response.Token;
@@ -110,7 +109,11 @@
         submitButton.click();
       }
     }
+    // Function to call for tokenization
+    var tokenize = function(formName) {
+        DatacapWebToken.requestToken("a936aa6a2f4645278a63328c0c9594bc", formName, tokenCallback);
+    }
   </script>
-</head>
-</html>
+<input type="hidden" id="token" />
+
 {/block}
