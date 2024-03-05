@@ -66,6 +66,22 @@ class PositivePaymentExternalModuleFrontController extends ModuleFrontController
             'action' => $this->context->link->getModuleLink($this->module->name, 'validation', ['option' => 'external'], true),
         ]);
 
+        $merchantId = "POSITFRED1EP";
+        $accountKey = "51hd9YImmF2aXcDN8i9_DmgkNdUYHoaB9AYrP-EG0Ea-VcmFxPvuSMkBLawiW1UHlZy6AXGVzlVr4bu-ZebqDg";
+
+        if(empty($accountKey)) {
+            $this->context->smarty->assign('generateKey', 'true');
+        } else {
+            $this->context->smarty->assign('generateKey', 'false');
+        }
+        
+        $base64Value = base64_encode($merchantId.':'.$accountKey);
+
+        $amountTotal = (float) $this->context->cart->getOrderTotal(true, Cart::BOTH);
+        $this->context->smarty->assign('base64Value', $base64Value);
+        $this->context->smarty->assign('merchantId', $merchantId);
+        $this->context->smarty->assign('amount', $amountTotal);
+
         $this->setTemplate('module:positivepayment/views/templates/front/external.tpl');
     }
 

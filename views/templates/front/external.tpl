@@ -104,8 +104,7 @@
         document.getElementById('pay_button').disabled = false;
         // Submit payment form
         //document.getElementById("payment_form").submit();
-        var submitButton = document.getElementById("submitPayment");
-        submitButton.click();
+        processEMVTransaction(response.Token);
       }
     }
     // Function to call for tokenization
@@ -113,6 +112,72 @@
         DatacapWebToken.requestToken("a936aa6a2f4645278a63328c0c9594bc", formName, tokenCallback);
     }
   </script>
+
+  <span id="merchantId_target" style="display: none;">{$merchantId}</span>
+  <span id="base64_target" style="display: none;">{$base64Value}</span>
+  <span id="generateKey_target" style="display: none;">{$generateKey}</span>
+  <span id="amount_target" style="display: none;">{$amount}</span>
+
+  <script>
+    var processEMVTransaction = function(token) {
+        var generateKey = document.getElementById("generateKey_target").textContent; 
+        var amount = document.getElementById("amount_target").textContent; 
+
+        var auth = "";
+        if (generateKey == 'true') {
+            auth = generateApiKey();
+        } else {
+            var merchantId = document.getElementById("base64_target").textContent;
+            auth = "Basic " + merchantId;
+        }
+
+        var settings = {
+        "url": "https://pay-cert.dcap.com/v2/credit/sale",
+        "method": "POST",
+        "timeout": 0,
+        "headers": {
+            "Authorization": auth,
+            "Content-Type": "application/json"
+        },
+        "data": JSON.stringify({
+            "Token": token,
+            "Amount": amount
+        }),
+        };
+
+        $.ajax(settings).done(function (response) {
+            if (response.Status == "Approved") {
+                var submitButton = document.getElementById("submitPayment");
+                submitButton.click();
+            } else {
+                document.getElementById('payment_errors').innerHTML = response.Status;
+                document.getElementById('pay_button').disabled = false;
+            }
+        });  
+    };
+
+    var generateApiKey = function() {
+        var merchantId = document.getElementById("merchantId_target").textContent;
+        var settings = {
+            "url": "https://pay-cert.dcap.com/v2/Admin/AcquireInitialApiKey",
+            "method": "POST",
+            "timeout": 0,
+            "headers": {
+                "Authorization": merchantId,
+                "Content-Type": "application/json"
+            },
+            "data": JSON.stringify({
+                "PayAPIPublicKey": "a936aa6a2f4645278a63328c0c9594bc"
+            }),
+        };
+
+        $.ajax(settings).done(function (response) {
+            if (response.Message == "Success") {
+                return "Basic " + btoa(merchantId + ":" + Response.ApiKey);
+            }
+        });  
+    };
+    </script>
 <input type="hidden" id="token" />
 
 {/block}
