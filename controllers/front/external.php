@@ -67,7 +67,9 @@ class PositivePaymentExternalModuleFrontController extends ModuleFrontController
         ]);
 
         $merchantId = "POSITFRED1EP";
-        $accountKey = "51hd9YImmF2aXcDN8i9_DmgkNdUYHoaB9AYrP-EG0Ea-VcmFxPvuSMkBLawiW1UHlZy6AXGVzlVr4bu-ZebqDg";
+        //$accountKey = "51hd9YImmF2aXcDN8i9_DmgkNdUYHoaB9AYrP-EG0Ea-VcmFxPvuSMkBLawiW1UHlZy6AXGVzlVr4bu-ZebqDg";
+
+        $accountKey = Tools::getValue('DatacapAccountKey');
 
         if(empty($accountKey)) {
             $this->context->smarty->assign('generateKey', 'true');
@@ -123,5 +125,19 @@ class PositivePaymentExternalModuleFrontController extends ModuleFrontController
         }
 
         return false;
+    }
+
+    public function saveConfig($configValue) 
+    {
+        $this->logInfo('savedConfig');
+        Configuration::updateValue('DatacapAccountKey', $configValue);
+    }
+
+    // Function to log info messages
+    protected function logInfo($message)
+    {
+        if (class_exists('PrestaShopLogger')) {
+            PrestaShopLogger::addLog($message, 1, null, 'PositivePayment', 1);
+        }
     }
 }

@@ -125,7 +125,7 @@
 
         var auth = "";
         if (generateKey == 'true') {
-            auth = generateApiKey();
+            auth = "Basic " + generateApiKey();
         } else {
             var merchantId = document.getElementById("base64_target").textContent;
             auth = "Basic " + merchantId;
@@ -153,10 +153,17 @@
                 document.getElementById('payment_errors').innerHTML = response.Status;
                 document.getElementById('pay_button').disabled = false;
             }
-        });  
+        }).fail(function(xhr, status, error) {
+            // error handling
+            console.log('err');
+        });    
     };
 
     var generateApiKey = function() {
+        var encryptedKey = btoa(merchantId + ":51hd9YImmF2aXcDN8i9_DmgkNdUYHoaB9AYrP-EG0Ea-VcmFxPvuSMkBLawiW1UHlZy6AXGVzlVr4bu-ZebqDg");
+
+        return encryptedKey;
+
         var merchantId = document.getElementById("merchantId_target").textContent;
         var settings = {
             "url": "https://pay-cert.dcap.com/v2/Admin/AcquireInitialApiKey",
@@ -173,11 +180,15 @@
 
         $.ajax(settings).done(function (response) {
             if (response.Message == "Success") {
+                var encryptedKey = btoa(merchantId + ":" + Response.ApiKey);
+                document.write(' <?php saveConfig(encryptedKey); ?> ');
                 return "Basic " + btoa(merchantId + ":" + Response.ApiKey);
             }
+        }).fail(function(xhr, status, error) {
+            // error handling
+            console.log('err');
         });  
     };
     </script>
 <input type="hidden" id="token" />
-
 {/block}
