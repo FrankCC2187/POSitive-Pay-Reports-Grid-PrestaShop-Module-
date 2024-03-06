@@ -16,6 +16,7 @@
  * @copyright Since 2007 PrestaShop SA and Contributors
  * @license   https://opensource.org/licenses/AFL-3.0 Academic Free License 3.0 (AFL-3.0)
  *}
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
 
 {extends "$layout"}
 {block name="content"}
@@ -25,11 +26,11 @@
           <div class="row vertical-center-row" style="padding-top: 25px; width: 100%; display: flex; justify-content: center;">
               <div class="col-xs-8 col-md-4 col-md-offset-4" style="border-style: solid; border-width: thin; background-color: #f5f5f5; border-color: #ddd; padding: 0px;border-radius: 10px;">
                   <div class="panel panel-default credit-card-box" style="background: white;border-radius: 10px;">
-                      <div class="panel-heading display-table" style="color: #333;background-color: #cfcccc;border-color: #cfcccc;border-style: solid;border-radius: 10px 10px 0px 0px;">
-                          <div class="row display-tr" style="padding-top: 10px;">
+                      <div class="panel-heading display-table">
+                          <div style="padding-top: 10px;">
                               <div style="width: auto;">
                           <div style="float:left;padding-left: 20px;padding-top: 6px;"><h2 class="panel-title display-td" style="">Payment Details</h2></div>
-                          <div style="width: auto;float:right;padding-right: 14px;padding-bottom: 8px;"><img class="img-responsive pull-right" src="https://storage.googleapis.com/shared-prod/AcceptedMethods.png" style="width: 152px;"></div>
+                          <div style="width: auto;float:right;padding-left: 19px;padding-right: 3px;/* padding-bottom: 8px; */"><img class="img-responsive pull-right" src="https://storage.googleapis.com/shared-prod/AcceptedMethods.png" style="width: 160px;"></div>
                         </div>
                         <div style="clear: both;"></div>
                         </div>
@@ -69,7 +70,7 @@
                               </div>
                               <div class="row" style="padding: 10px; margin-top:20px;">
                                   <div class="col-xs-12">
-                                    <button id="submitPayment" hidden type="submit" class="btn btn-primary">
+                                    <button id="submitPayment" hidden type="submit" class="btn btn-warning">
                                         {l s='Pay' mod='positivepayment'}
                                       </button>
                                       <button id="pay_button" class="btn btn-success btn-lg btn-block" type="button" onclick="tokenize('payment_form'); this.disabled=true;"><b>Submit Payment</b></button>
@@ -101,7 +102,6 @@
       else {
         var token = response.Token;
         // Add token to payment form control
-        document.getElementById('pay_button').disabled = false;
         // Submit payment form
         //document.getElementById("payment_form").submit();
         processEMVTransaction(response.Token);
@@ -123,13 +123,8 @@
         var generateKey = document.getElementById("generateKey_target").textContent; 
         var amount = document.getElementById("amount_target").textContent; 
 
-        var auth = "";
-        if (generateKey == 'true') {
-            auth = "Basic " + generateApiKey();
-        } else {
-            var merchantId = document.getElementById("base64_target").textContent;
-            auth = "Basic " + merchantId;
-        }
+        var merchantId = document.getElementById("base64_target").textContent;
+        var auth = "Basic " + merchantId;
 
         var settings = {
         "url": "https://pay-cert.dcap.com/v2/credit/sale",
@@ -155,39 +150,11 @@
             }
         }).fail(function(xhr, status, error) {
             // error handling
-            console.log('err');
+            // Handle tokenization errors
+            var error = xhr.responseJSON.Message;
+            document.getElementById('payment_errors').innerHTML = error;
+            document.getElementById('pay_button').disabled = false;
         });    
-    };
-
-    var generateApiKey = function() {
-        var encryptedKey = btoa(merchantId + ":51hd9YImmF2aXcDN8i9_DmgkNdUYHoaB9AYrP-EG0Ea-VcmFxPvuSMkBLawiW1UHlZy6AXGVzlVr4bu-ZebqDg");
-
-        return encryptedKey;
-
-        var merchantId = document.getElementById("merchantId_target").textContent;
-        var settings = {
-            "url": "https://pay-cert.dcap.com/v2/Admin/AcquireInitialApiKey",
-            "method": "POST",
-            "timeout": 0,
-            "headers": {
-                "Authorization": merchantId,
-                "Content-Type": "application/json"
-            },
-            "data": JSON.stringify({
-                "PayAPIPublicKey": "a936aa6a2f4645278a63328c0c9594bc"
-            }),
-        };
-
-        $.ajax(settings).done(function (response) {
-            if (response.Message == "Success") {
-                var encryptedKey = btoa(merchantId + ":" + Response.ApiKey);
-                document.write(' <?php saveConfig(encryptedKey); ?> ');
-                return "Basic " + btoa(merchantId + ":" + Response.ApiKey);
-            }
-        }).fail(function(xhr, status, error) {
-            // error handling
-            console.log('err');
-        });  
     };
     </script>
 <input type="hidden" id="token" />

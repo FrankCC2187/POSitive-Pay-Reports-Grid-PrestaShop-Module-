@@ -112,15 +112,18 @@ class PositivePayment extends PaymentModule
     public function hookDisplayHeader(array $params)
     {
             $this->context->controller->addCSS($this->_path.'views/css/positivepayment.css', 'all');
-            $this->registerJavascript(
-                'datacap',
-                'modules/positivepayment/views/js/datacap.js',
-                [
-                  'priority' => 200,
-                  'attributes' => 'async',
-                  'version' => 'release-2024-03'
-                ]
-            );
+            
+            $this->context->controller->addJS($this->_path . 'views/js/datacap.js');
+            
+            // $this->addJS(
+            //     'datacap',
+            //     'modules/positivepayment/views/js/datacap.js',
+            //     [
+            //       'priority' => 200,
+            //       'attributes' => 'async',
+            //       'version' => 'release-2024-03'
+            //     ]
+            // );
     }
     /**
      * This hook is used to register our CSS stylesheet and add it to the FO pages

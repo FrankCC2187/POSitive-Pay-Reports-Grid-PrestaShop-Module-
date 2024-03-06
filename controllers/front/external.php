@@ -62,24 +62,52 @@ class PositivePaymentExternalModuleFrontController extends ModuleFrontController
     {
         parent::initContent();
 
+        $this->context->smarty->assign('saveConfig', [
+            'saveConfig' => 'saveConfig',
+          ]);
+
         $this->context->smarty->assign([
             'action' => $this->context->link->getModuleLink($this->module->name, 'validation', ['option' => 'external'], true),
         ]);
 
         $merchantId = "POSITFRED1EP";
-        //$accountKey = "51hd9YImmF2aXcDN8i9_DmgkNdUYHoaB9AYrP-EG0Ea-VcmFxPvuSMkBLawiW1UHlZy6AXGVzlVr4bu-ZebqDg";
-
-        $accountKey = Tools::getValue('DatacapAccountKey');
+        $payAPIPublicKey = "a936aa6a2f4645278a63328c0c9594bc";
+        $accountKey = Configuration::get('DatacapAccountKey');
 
         if(empty($accountKey)) {
-            $this->context->smarty->assign('generateKey', 'true');
-        } else {
-            $this->context->smarty->assign('generateKey', 'false');
-        }
+            $this->logInfo('Generated Key');
+             $curl = curl_init();
+             curl_setopt_array($curl, array(
+             CURLOPT_URL => 'https://pay-cert.dcap.com/v2/Admin/xxxxAcquireInitialApiKey',
+             CURLOPT_RETURNTRANSFER => true,
+             CURLOPT_ENCODING => '',
+             CURLOPT_MAXREDIRS => 10,
+             CURLOPT_TIMEOUT => 0,
+             CURLOPT_FOLLOWLOCATION => true,
+             CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+             CURLOPT_CUSTOMREQUEST => 'POST',
+             CURLOPT_POSTFIELDS =>'{
+                 "PayAPIPublicKey": ".$payAPIPublicKey
+             }',
+             CURLOPT_HTTPHEADER => array(
+                 'Authorization:'.$merchantId,
+                 'Content-Type: application/json'
+             ),
+            ));
+
+            $response = curl_exec($curl);
+            curl_close($curl);            
+
+            // work with $response here:
+            $jsonData = $response;//"{\"ResponseOrigin\": \"DSILogicEngine\",\"ReturnCode\": \"000000\",\"Status\": \"Success\",\"Message\": \"Success\",\"ApiKey\": \"51hd9YImmF2aXcDN8i9_DmgkNdUYHoaB9AYrP-EG0Ea-VcmFxPvuSMkBLawiW1UHlZy6AXGVzlVr4bu-ZebqDg\"}";//json_decode($response,true);
+            $jsonArray = json_decode($jsonData, true);
+            $accountKey = $jsonArray['ApiKey'];
+            Configuration::updateValue('DatacapAccountKey', $accountKey);
+        } 
         
         $base64Value = base64_encode($merchantId.':'.$accountKey);
-
         $amountTotal = (float) $this->context->cart->getOrderTotal(true, Cart::BOTH);
+
         $this->context->smarty->assign('base64Value', $base64Value);
         $this->context->smarty->assign('merchantId', $merchantId);
         $this->context->smarty->assign('amount', $amountTotal);
@@ -125,12 +153,6 @@ class PositivePaymentExternalModuleFrontController extends ModuleFrontController
         }
 
         return false;
-    }
-
-    public function saveConfig($configValue) 
-    {
-        $this->logInfo('savedConfig');
-        Configuration::updateValue('DatacapAccountKey', $configValue);
     }
 
     // Function to log info messages
