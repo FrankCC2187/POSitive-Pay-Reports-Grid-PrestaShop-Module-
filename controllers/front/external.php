@@ -70,8 +70,8 @@ class PositivePaymentExternalModuleFrontController extends ModuleFrontController
             'action' => $this->context->link->getModuleLink($this->module->name, 'validation', ['option' => 'external'], true),
         ]);
 
-        $merchantId = "POSITFRED1EP";
-        $payAPIPublicKey = "a936aa6a2f4645278a63328c0c9594bc";
+        $merchantId = Configuration::get('MERCHANT_ID');
+        $payAPIPublicKey = Configuration::get('PAY_API_PUBLIC_KEY');
         $accountKey = Configuration::get('DatacapAccountKey');
 
         if(empty($accountKey)) {
@@ -87,7 +87,7 @@ class PositivePaymentExternalModuleFrontController extends ModuleFrontController
              CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
              CURLOPT_CUSTOMREQUEST => 'POST',
              CURLOPT_POSTFIELDS =>'{
-                 "PayAPIPublicKey": ".$payAPIPublicKey
+                 "PayAPIPublicKey": "'.$payAPIPublicKey.'
              }',
              CURLOPT_HTTPHEADER => array(
                  'Authorization:'.$merchantId,

@@ -101,7 +101,26 @@ class PositivePayment extends PaymentModule
     public function getContent()
     {
         // Redirect to our ModuleAdminController when click on Configure button
-        Tools::redirectAdmin($this->context->link->getAdminLink(static::MODULE_ADMIN_CONTROLLER));
+        //Tools::redirectAdmin($this->context->link->getAdminLink(static::MODULE_ADMIN_CONTROLLER));
+        if(Tools::isSubmit('save'))
+        {   
+            $merchantId = Tools::getValue('merchantId');
+            Configuration::updateValue('MERCHANT_ID', $merchantId);
+
+            $payAPIPublicKey = Tools::getValue('payAPIPublicKey');
+            Configuration::updateValue('PAY_API_PUBLIC_KEY', $payAPIPublicKey);   
+
+            $posPayDisplayTitle = Tools::getValue('posPayDisplayTitle');
+            Configuration::updateValue('POS_DISPLAY_TITLE', $posPayDisplayTitle);  
+        }
+        
+        $this->context->smarty->assign(array(
+           'MERCHANT_ID' => Configuration::get('MERCHANT_ID'),
+           'PAY_API_PUBLIC_KEY' => Configuration::get('PAY_API_PUBLIC_KEY'),
+           'POS_DISPLAY_TITLE' => Configuration::get('POS_DISPLAY_TITLE')
+        ));
+        
+        return $this->display(__FILE__, 'views/templates/admin/configure.tpl');
     }
 
     /**
@@ -553,7 +572,7 @@ class PositivePayment extends PaymentModule
     {
         $externalOption = new PaymentOption();
         $externalOption->setModuleName($this->name);
-        $externalOption->setCallToActionText($this->l('Pay with POSitive Pay'));
+        $externalOption->setCallToActionText($this->l(Configuration::get('POS_DISPLAY_TITLE')));
         $externalOption->setAction($this->context->link->getModuleLink($this->name, 'external', [], true));
         $externalOption->setInputs([
             'token' => [
