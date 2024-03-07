@@ -28,6 +28,7 @@ class PositivePayment extends PaymentModule
     const CONFIG_OS_OFFLINE = 'PAYMENTEXAMPLE_OS_OFFLINE';
     const CONFIG_PO_OFFLINE_ENABLED = 'PAYMENTEXAMPLE_PO_OFFLINE_ENABLED';
     const CONFIG_PO_EXTERNAL_ENABLED = 'PAYMENTEXAMPLE_PO_EXTERNAL_ENABLED';
+    const CONFIG_POSITIVEPAYLOGO_CONFIG_OPTION = 'POSITIVEPAYLOGO_CONFIG_OPTION';
     const CONFIG_PO_EMBEDDED_ENABLED = 'PAYMENTEXAMPLE_PO_EMBEDDED_ENABLED';
     const CONFIG_PO_BINARY_ENABLED = 'PAYMENTEXAMPLE_PO_BINARY_ENABLED';
     const MODULE_ADMIN_CONTROLLER = 'AdminConfigurePositivePayment';
@@ -101,8 +102,8 @@ class PositivePayment extends PaymentModule
     public function getContent()
     {
         // Redirect to our ModuleAdminController when click on Configure button
-        //Tools::redirectAdmin($this->context->link->getAdminLink(static::MODULE_ADMIN_CONTROLLER));
-        if(Tools::isSubmit('save'))
+        Tools::redirectAdmin($this->context->link->getAdminLink(static::MODULE_ADMIN_CONTROLLER));
+        /*if(Tools::isSubmit('save'))
         {   
             $merchantId = Tools::getValue('merchantId');
             Configuration::updateValue('MERCHANT_ID', $merchantId);
@@ -120,7 +121,7 @@ class PositivePayment extends PaymentModule
            'POS_DISPLAY_TITLE' => Configuration::get('POS_DISPLAY_TITLE')
         ));
         
-        return $this->display(__FILE__, 'views/templates/admin/configure.tpl');
+        return $this->display(__FILE__, 'views/templates/admin/configure.tpl');*/
     }
 
     /**
@@ -253,6 +254,10 @@ class PositivePayment extends PaymentModule
         if (Configuration::get(static::CONFIG_PO_EXTERNAL_ENABLED)) {
             $paymentOptions[] = $this->getExternalPaymentOption();
         }
+
+    /*   if (Configuration::get(static::CONFIG_POSITIVEPAYLOGO_CONFIG_OPTION)) {
+            $paymentOptions[] = $this->getExternalPaymentOption();
+        }*/
 
         if (Configuration::get(static::CONFIG_PO_EMBEDDED_ENABLED)) {
             $paymentOptions[] = $this->getEmbeddedPaymentOption();
@@ -803,6 +808,7 @@ class PositivePayment extends PaymentModule
     private function installConfiguration()
     {
         return (bool) Configuration::updateGlobalValue(static::CONFIG_PO_EXTERNAL_ENABLED, '1');
+        return (bool) Configuration::updateGlobalValue(static::CONFIG_POSITIVEPAYLOGO_CONFIG_OPTION, '1');
     }
 
     /**
@@ -813,6 +819,7 @@ class PositivePayment extends PaymentModule
     private function uninstallConfiguration()
     {
         return (bool) Configuration::deleteByName(static::CONFIG_PO_EXTERNAL_ENABLED);
+        return (bool) Configuration::deleteByName(static::CONFIG_POSITIVEPAYLOGO_CONFIG_OPTION);
     }
 
     /**
