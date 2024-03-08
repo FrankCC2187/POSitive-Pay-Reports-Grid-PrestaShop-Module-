@@ -134,7 +134,7 @@ class PositivePayment extends PaymentModule
             $this->context->controller->addCSS($this->_path.'views/css/positivepayment.css', 'all');
 
             // Changes in way JS files are added in 1.7 vs 8+
-            if (version_compare(_PS_VERSION_, '>=', '8')) {
+            /**if (version_compare(_PS_VERSION_, '>=', '8')) {
                  $this->addJS(
                     'datacap',
                     'modules/positivepayment/views/js/datacap.js',
@@ -146,7 +146,7 @@ class PositivePayment extends PaymentModule
                 );
             } else {
                 $this->context->controller->addJS($this->_path . 'views/js/datacap.js');
-            }
+            }*/
     }
     /**
      * This hook is used to register our CSS stylesheet and add it to the FO pages
