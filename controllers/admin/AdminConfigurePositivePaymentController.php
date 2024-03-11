@@ -67,13 +67,13 @@ class AdminConfigurePositivePaymentController extends ModuleAdminController
                         'required' => false,
                         'id' => 'POS_DISPLAY_TITLE',
                     ],
-                    'custom_text_field_2' => [
+                    'MERCHANT_ID' => [
                         'type' => 'text',
                         'title' => $this->l('Merchant ID'),
                         'required' => false,
                         'id' => 'merchantId',
                     ],
-                    'custom_text_field_3' => [
+                    'PAY_API_PUBLIC_KEY' => [
                         'type' => 'text',
                         'title' => $this->l('Pay API Public Key'),
                         'required' => false,
@@ -110,6 +110,7 @@ class AdminConfigurePositivePaymentController extends ModuleAdminController
             }
         }
 
+        $this->makeAPICalls();
         /* Errors are returned here. */
         return $errors;
     }
@@ -118,9 +119,112 @@ class AdminConfigurePositivePaymentController extends ModuleAdminController
         return isset($table['config_text']);
     }
 
+    public function makeAPICalls() {
+        $this->logInfo('Making API Calls');
+        $newInfo = false;
+
+        // MerchantId changed process new one
+        if (Tools::getValue('merchantId') != $this->table->get(static::MERCHANT_ID)){
+            $newInfo = true;
+        }
+
+        $merchantId = Tools::getValue('merchantId');
+        $payAPIPublicKey = Tools::getValue('payAPIPublicKey');
+        $posPayDisplayTitle = Tools::getValue('posPayDisplayTitle');
+
+        //Configuration::updateValue('DatacapAccountKey', 'ZCM99FVXLwCRCRgKPkwVzG9pSOv6MTxT6vApULg4qyjqF0Hey8cwHovxS28tk7cHANiYUiKMxpdI1DmhvT8lEQ');
+        //Configuration::updateValue('DatacapAccountKey', '');
+                    
+        $accountKey = Configuration::get('DatacapAccountKey');
+
+        if(empty($accountKey)) {
+             $newInfo = false; // AcquireApiKey will also generate newkeys prevent double calls
+             $this->logInfo('Generated Key');
+        //         $curl = curl_init();
+        //         curl_setopt_array($curl, array(
+        //         CURLOPT_URL => 'https://pay-cert.dcap.com/v2/Admin/AcquireInitialApiKey',
+        //         CURLOPT_RETURNTRANSFER => true,
+        //         CURLOPT_ENCODING => '',
+        //         CURLOPT_MAXREDIRS => 10,
+        //         CURLOPT_TIMEOUT => 0,
+        //         CURLOPT_FOLLOWLOCATION => true,
+        //         CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+        //         CURLOPT_CUSTOMREQUEST => 'POST',
+        //         CURLOPT_POSTFIELDS =>'{
+        //             "PayAPIPublicKey": "'.$payAPIPublicKey.'"
+        //         }',
+        //         CURLOPT_HTTPHEADER => array(
+        //             'Authorization: '.$merchantId.'',
+        //             'Content-Type: application/json'
+        //         ),
+        //     ));
+
+        //     $response = curl_exec($curl);
+        //     curl_close($curl);            
+
+        //     $this->logInfo('hittingAPI');
+
+        //     // work with $response here:
+        //     $jsonData = $response;//"{\"ResponseOrigin\": \"DSILogicEngine\",\"ReturnCode\": \"000000\",\"Status\": \"Success\",\"Message\": \"Success\",\"ApiKey\": \"51hd9YImmF2aXcDN8i9_DmgkNdUYHoaB9AYrP-EG0Ea-VcmFxPvuSMkBLawiW1UHlZy6AXGVzlVr4bu-ZebqDg\"}";//json_decode($response,true);
+        //     $jsonArray = json_decode($jsonData, true);
+
+        //     if ($jsonArray['Message'] != 'Success') {
+        //         echo '<style>#infoPart1{visibility: hidden;}</style>';
+        //         echo '<style>#infoPart2{visibility: visible !important;}</style>';
+        //     } else {
+        //         $accountKey = $jsonArray['ApiKey'];
+        //         Configuration::updateValue('DatacapAccountKey', $accountKey);
+        //     }   
+        }
+        
+        if ($newInfo) {
+             $this->logInfo('Rotating Key');
+        //     $password = base64_encode($merchantId.':'.$accountKey);
+        //     $curl = curl_init();
+
+        //     curl_setopt_array($curl, array(
+        //     CURLOPT_URL => 'https://pay-cert.dcap.com/v2/Admin/AcquireApiKey',
+        //     CURLOPT_RETURNTRANSFER => true,
+        //     CURLOPT_ENCODING => '',
+        //     CURLOPT_MAXREDIRS => 10,
+        //     CURLOPT_TIMEOUT => 0,
+        //     CURLOPT_FOLLOWLOCATION => true,
+        //     CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+        //     CURLOPT_CUSTOMREQUEST => 'POST',
+        //     CURLOPT_POSTFIELDS =>'{
+        //         "PayAPIPublicKey": "'.$payAPIPublicKey.'"
+        //     }',
+        //     CURLOPT_HTTPHEADER => array(
+        //         'Authorization: Basic '.$password.'',
+        //         'Content-Type: application/json'
+        //     ),
+        //     ));
+
+        //     $response = curl_exec($curl);
+        //     curl_close($curl); 
+
+        //     $this->logInfo('hittingAPI');
+
+        //     // work with $response here:
+        //     $jsonData = $response;
+        //     $jsonArray = json_decode($jsonData, true);
+
+        //     $this->logInfo($jsonArray['Message']);
+        //     if ($jsonArray['Message'] != 'Success') {
+        //         echo '<style>#infoPart1{visibility: hidden;}</style>';
+        //         echo '<style>#infoPart2{visibility: visible !important;}</style>';
+        //     } else {
+        //         $accountKey = $jsonArray['ApiKey'];
+        //         Configuration::updateValue('DatacapAccountKey', $accountKey);
+        //     } 
+        }
+    }
+
+    // Function to log info messages
+    public function logInfo($message)
+    {
+        if (class_exists('PrestaShopLogger')) {
+            PrestaShopLogger::addLog($message, 1, null, 'PositivePayment', 1);
+        }
+    }
 }
-
-    
-
-
-
