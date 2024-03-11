@@ -91,9 +91,10 @@ class AdminConfigurePositivePaymentController extends ModuleAdminController
     {
         $return = [];
 
-        $return['config_text'] = $this->table->get(static::POS_DISPLAY_TITLE);
-        $return['config_text'] = $this->table->get(static::PAY_API_PUBLIC_KEY);
-        $return['config_text'] = $this->table->get(static::MERCHANT_ID);
+        $this->logInfo('getConfiguration');
+        $return['POS_DISPLAY_TITLE'] = $this->table->get(static::POS_DISPLAY_TITLE);
+        $return['PAY_API_PUBLIC_KEY'] = $this->table->get(static::PAY_API_PUBLIC_KEY);
+        $return['MERCHANT_ID'] = $this->table->get(static::MERCHANT_ID);
         return $return;
     }
 
@@ -101,9 +102,10 @@ class AdminConfigurePositivePaymentController extends ModuleAdminController
     {
         $errors = [];
 
+        $this->logInfo('updateConfiguration');
         if ($this->validateConfiguration($table)) {
-            if (strlen($table['config_text']) <= static::CONFIG_MAXLENGTH) {
-                $this->table->set(static::DEMO_SYMFONY_FORM_SIMPLE_TEXT_TYPE, $table['config_text']);
+            if (strlen($table['POS_DISPLAY_TITLE']) <= static::CONFIG_MAXLENGTH) {
+                $this->table->set(static::DEMO_SYMFONY_FORM_SIMPLE_TEXT_TYPE, $table['POS_DISPLAY_TITLE']);
                 $this->table->set(static::CONFIG_DISPLAY_LOGO, (bool)$table[PositivePayment::CONFIG_POSITIVEPAYLOGO_CONFIG_OPTION]);
             } else {
                 $errors[] = 'POS_DISPLAY_TITLE value is too long';
@@ -116,7 +118,7 @@ class AdminConfigurePositivePaymentController extends ModuleAdminController
     }
     public function validateConfiguration(array $table): bool
     {
-        return isset($table['config_text']);
+        return isset($table['POS_DISPLAY_TITLE']);
     }
 
     public function makeAPICalls() {
@@ -169,6 +171,7 @@ class AdminConfigurePositivePaymentController extends ModuleAdminController
         //     $jsonArray = json_decode($jsonData, true);
 
         //     if ($jsonArray['Message'] != 'Success') {
+                   $this->warnings[] = $this->l('Error Rotating Token.');
         //         echo '<style>#infoPart1{visibility: hidden;}</style>';
         //         echo '<style>#infoPart2{visibility: visible !important;}</style>';
         //     } else {
@@ -211,6 +214,7 @@ class AdminConfigurePositivePaymentController extends ModuleAdminController
 
         //     $this->logInfo($jsonArray['Message']);
         //     if ($jsonArray['Message'] != 'Success') {
+                   $this->warnings[] = $this->l('Error Rotating Token.');
         //         echo '<style>#infoPart1{visibility: hidden;}</style>';
         //         echo '<style>#infoPart2{visibility: visible !important;}</style>';
         //     } else {
