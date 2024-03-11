@@ -12,6 +12,10 @@
                 <br />
                 <label for="payAPIPublicKey">{l s='Pay API Public Key:' mod='positivepayment'}</label>
                 <input type='text' name="payAPIPublicKey" id="payAPIPublicKey" class="form-control" value="{$PAY_API_PUBLIC_KEY}" />
+                <br />
+                <div id="infoPart2" style="visibility: hidden">
+					<label for="opsuiteApiUrlBad">{l s='DATACAP token initialization failed, Unable to Acquire Initial Api Key' mod='positivepayment'}</label>
+				</div>
         </div>
         <div class="panel-footer">
             <button type="submit" name="save" class="btn btn-default pull-right">

@@ -73,37 +73,6 @@ class PositivePaymentExternalModuleFrontController extends ModuleFrontController
         $merchantId = Configuration::get('MERCHANT_ID');
         $payAPIPublicKey = Configuration::get('PAY_API_PUBLIC_KEY');
         $accountKey = Configuration::get('DatacapAccountKey');
-
-        if(empty($accountKey)) {
-            $this->logInfo('Generated Key');
-             $curl = curl_init();
-             curl_setopt_array($curl, array(
-             CURLOPT_URL => 'https://pay-cert.dcap.com/v2/Admin/xxxxAcquireInitialApiKey',
-             CURLOPT_RETURNTRANSFER => true,
-             CURLOPT_ENCODING => '',
-             CURLOPT_MAXREDIRS => 10,
-             CURLOPT_TIMEOUT => 0,
-             CURLOPT_FOLLOWLOCATION => true,
-             CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-             CURLOPT_CUSTOMREQUEST => 'POST',
-             CURLOPT_POSTFIELDS =>'{
-                 "PayAPIPublicKey": "'.$payAPIPublicKey.'
-             }',
-             CURLOPT_HTTPHEADER => array(
-                 'Authorization:'.$merchantId,
-                 'Content-Type: application/json'
-             ),
-            ));
-
-            $response = curl_exec($curl);
-            curl_close($curl);            
-
-            // work with $response here:
-            $jsonData = $response;//"{\"ResponseOrigin\": \"DSILogicEngine\",\"ReturnCode\": \"000000\",\"Status\": \"Success\",\"Message\": \"Success\",\"ApiKey\": \"51hd9YImmF2aXcDN8i9_DmgkNdUYHoaB9AYrP-EG0Ea-VcmFxPvuSMkBLawiW1UHlZy6AXGVzlVr4bu-ZebqDg\"}";//json_decode($response,true);
-            $jsonArray = json_decode($jsonData, true);
-            $accountKey = $jsonArray['ApiKey'];
-            Configuration::updateValue('DatacapAccountKey', $accountKey);
-        } 
         
         $base64Value = base64_encode($merchantId.':'.$accountKey);
         $amountTotal = (float) $this->context->cart->getOrderTotal(true, Cart::BOTH);
