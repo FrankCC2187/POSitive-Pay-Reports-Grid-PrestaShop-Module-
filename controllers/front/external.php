@@ -62,6 +62,11 @@ class PositivePaymentExternalModuleFrontController extends ModuleFrontController
     {
         parent::initContent();
 
+        $this->context->smarty->registerPlugin('modifier', 'format_currency', [
+            NumberFormatter::create('en_US', NumberFormatter::CURRENCY),
+            'formatCurrency'
+        ]);
+
         $this->context->smarty->assign('saveConfig', [
             'saveConfig' => 'saveConfig',
           ]);
@@ -75,11 +80,12 @@ class PositivePaymentExternalModuleFrontController extends ModuleFrontController
         $accountKey = Configuration::get('DatacapAccountKey');
         
         $base64Value = base64_encode($merchantId.':'.$accountKey);
-        $amountTotal = (float) $this->context->cart->getOrderTotal(true, Cart::BOTH);
+        $amountTotal = (float)$this->context->cart->getOrderTotal(true, Cart::BOTH);
 
         $this->context->smarty->assign('base64Value', $base64Value);
         $this->context->smarty->assign('merchantId', $merchantId);
         $this->context->smarty->assign('amount', $amountTotal);
+        $this->context->smarty->assign('payAPIPublicKey', $payAPIPublicKey);
 
         $this->setTemplate('module:positivepayment/views/templates/front/external.tpl');
     }

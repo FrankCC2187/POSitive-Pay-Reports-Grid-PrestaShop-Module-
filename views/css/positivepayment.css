@@ -32,6 +32,7 @@ html, body, .container-table {
 }
 .credit-card-box label {
     display: block;
+    text-align: center;
 }
 .credit-card-box .display-table {
     display: table;

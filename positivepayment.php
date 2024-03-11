@@ -102,8 +102,8 @@ class PositivePayment extends PaymentModule
     public function getContent()
     {
         // Redirect to our ModuleAdminController when click on Configure button
-        Tools::redirectAdmin($this->context->link->getAdminLink(static::MODULE_ADMIN_CONTROLLER));
-        /*if(Tools::isSubmit('save'))
+        //Tools::redirectAdmin($this->context->link->getAdminLink(static::MODULE_ADMIN_CONTROLLER));
+        if(Tools::isSubmit('save'))
         {   
             $newInfo = false;
 
@@ -196,6 +196,7 @@ class PositivePayment extends PaymentModule
 
                 // work with $response here:
                 $jsonData = $response;
+                $this->logInfo($response);
                 $jsonArray = json_decode($jsonData, true);
 
                 $this->logInfo($jsonArray['Message']);
@@ -215,7 +216,7 @@ class PositivePayment extends PaymentModule
            'POS_DISPLAY_TITLE' => Configuration::get('POS_DISPLAY_TITLE')
         ));
         
-        return $this->display(__FILE__, 'views/templates/admin/configure.tpl');*/
+        return $this->display(__FILE__, 'views/templates/admin/configure.tpl');
     }
     // Function to log info messages
     protected function logInfo($message)
