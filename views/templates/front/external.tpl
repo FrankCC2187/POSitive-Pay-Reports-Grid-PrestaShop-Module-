@@ -115,12 +115,10 @@
 
   <span id="merchantId_target" style="display: none;">{$merchantId}</span>
   <span id="base64_target" style="display: none;">{$base64Value}</span>
-  <span id="generateKey_target" style="display: none;">{$generateKey}</span>
   <span id="amount_target" style="display: none;">{$amount}</span>
 
   <script>
     var processEMVTransaction = function(token) {
-        var generateKey = document.getElementById("generateKey_target").textContent; 
         var amount = document.getElementById("amount_target").textContent; 
 
         var merchantId = document.getElementById("base64_target").textContent;
