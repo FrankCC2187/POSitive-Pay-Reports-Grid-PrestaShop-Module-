@@ -114,10 +114,16 @@ class PositivePayment extends PaymentModule
                 $rotateKey = true;
             }
 
-            // MerchantId changed process new one
+            // DatacapAccountKey changed process new one
+            if (Tools::getValue('DatacapAccountKey') != Configuration::get('DatacapAccountKey')){
+                $rotateKey = true;
+            }
+
+            // MerchantId AND Datacap key changed get new keys changed process new one
             if (Tools::getValue('merchantId') != Configuration::get('MERCHANT_ID') && 
                     Tools::getValue('DatacapAccountKey') != Configuration::get('DatacapAccountKey')) {
-                $accountKey = Configuration::get('');
+                $accountKey = '';
+                $rotateKey = false;
             } else {
                 $accountKey = Configuration::get('DatacapAccountKey');
             }
