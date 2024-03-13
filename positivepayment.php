@@ -48,6 +48,7 @@ class PositivePayment extends PaymentModule
 
     public function __construct()
     {
+        $this->bootstrap = true;
         $this->name = 'positivepayment';
         $this->tab = 'payments_gateways';
         $this->version = '2.0.0';
@@ -66,7 +67,7 @@ class PositivePayment extends PaymentModule
         ];
 
         parent::__construct();
-
+        
         $this->displayName = $this->l('POSitive Payment Module');
         $this->description = $this->l('Sets up module to enable and receive POSitive Payment');
     }
@@ -120,8 +121,13 @@ class PositivePayment extends PaymentModule
 
             $posPayDisplayTitle = Tools::getValue('posPayDisplayTitle');
             Configuration::updateValue('POS_DISPLAY_TITLE', $posPayDisplayTitle);  
-
-            //Configuration::updateValue('DatacapAccountKey', 'ZCM99FVXLwCRCRgKPkwVzG9pSOv6MTxT6vApULg4qyjqF0Hey8cwHovxS28tk7cHANiYUiKMxpdI1DmhvT8lEQ');
+            
+            //$posDisplayImage = Tools::getValue('posDisplayImage');
+            //Configuration::updateValue('POSITIVEPAYLOGO_CONFIG_OPTION', $posDisplayImage);  
+            
+            Configuration::updateValue('POSITIVEPAYLOGO_CONFIG_OPTION', (int) Tools::getValue('posDisplayImage'));
+            $checked = (int) Configuration::get('POSITIVEPAYLOGO_CONFIG_OPTION');
+            //Configuration::updateValue('DatacapAccountKey', 'STkJz12REH6vn6iPYcqbtzGQ0O-lxXzclh4R9yQc9oz91ccRplybAf4-CeXKzQNGCwnv7TER6UG0yoWqxQT5cw');
             //Configuration::updateValue('DatacapAccountKey', '');
                         
             $accountKey = Configuration::get('DatacapAccountKey');
@@ -156,6 +162,7 @@ class PositivePayment extends PaymentModule
                 // work with $response here:
                 $jsonData = $response;//"{\"ResponseOrigin\": \"DSILogicEngine\",\"ReturnCode\": \"000000\",\"Status\": \"Success\",\"Message\": \"Success\",\"ApiKey\": \"51hd9YImmF2aXcDN8i9_DmgkNdUYHoaB9AYrP-EG0Ea-VcmFxPvuSMkBLawiW1UHlZy6AXGVzlVr4bu-ZebqDg\"}";//json_decode($response,true);
                 $jsonArray = json_decode($jsonData, true);
+                $this->logInfo($response);
 
                 if ($jsonArray['Message'] != 'Success') {
                     echo '<style>#infoPart1{visibility: hidden;}</style>';
@@ -209,13 +216,15 @@ class PositivePayment extends PaymentModule
                 } 
             }
         }
-        
+
+        $checked = (int) Configuration::get('POSITIVEPAYLOGO_CONFIG_OPTION');
         $this->context->smarty->assign(array(
            'MERCHANT_ID' => Configuration::get('MERCHANT_ID'),
            'PAY_API_PUBLIC_KEY' => Configuration::get('PAY_API_PUBLIC_KEY'),
-           'POS_DISPLAY_TITLE' => Configuration::get('POS_DISPLAY_TITLE')
+           'POS_DISPLAY_TITLE' => Configuration::get('POS_DISPLAY_TITLE'),
+           'POSITIVEPAYLOGO_CONFIG_OPTION' => (int) Configuration::get('POSITIVEPAYLOGO_CONFIG_OPTION')
         ));
-        
+
         return $this->display(__FILE__, 'views/templates/admin/configure.tpl');
     }
     // Function to log info messages
