@@ -68,6 +68,7 @@ class PositivePayment extends PaymentModule
 
         parent::__construct();
         
+        $checked = (int) Configuration::get('POSITIVEPAYLOGO_CONFIG_OPTION');
         $this->displayName = $this->l('POSitive Payment Module');
         $this->description = $this->l('Sets up module to enable and receive POSitive Payment');
     }
@@ -106,11 +107,19 @@ class PositivePayment extends PaymentModule
         //Tools::redirectAdmin($this->context->link->getAdminLink(static::MODULE_ADMIN_CONTROLLER));
         if(Tools::isSubmit('save'))
         {   
-            $newInfo = false;
+            $rotateKey = false;
 
             // MerchantId changed process new one
             if (Tools::getValue('merchantId') != Configuration::get('MERCHANT_ID')){
-                $newInfo = true;
+                $rotateKey = true;
+            }
+
+            // MerchantId changed process new one
+            if (Tools::getValue('merchantId') != Configuration::get('MERCHANT_ID') && 
+                    Tools::getValue('DatacapAccountKey') != Configuration::get('DatacapAccountKey')) {
+                $accountKey = Configuration::get('');
+            } else {
+                $accountKey = Configuration::get('DatacapAccountKey');
             }
 
             $merchantId = Tools::getValue('merchantId');
@@ -121,19 +130,19 @@ class PositivePayment extends PaymentModule
 
             $posPayDisplayTitle = Tools::getValue('posPayDisplayTitle');
             Configuration::updateValue('POS_DISPLAY_TITLE', $posPayDisplayTitle);  
-            
-            //$posDisplayImage = Tools::getValue('posDisplayImage');
-            //Configuration::updateValue('POSITIVEPAYLOGO_CONFIG_OPTION', $posDisplayImage);  
-            
+                        
             Configuration::updateValue('POSITIVEPAYLOGO_CONFIG_OPTION', (int) Tools::getValue('posDisplayImage'));
             $checked = (int) Configuration::get('POSITIVEPAYLOGO_CONFIG_OPTION');
+            $this->context->smarty->assign(array(
+                'checked' =>  (int) Configuration::get('POSITIVEPAYLOGO_CONFIG_OPTION')
+             ));
             //Configuration::updateValue('DatacapAccountKey', 'STkJz12REH6vn6iPYcqbtzGQ0O-lxXzclh4R9yQc9oz91ccRplybAf4-CeXKzQNGCwnv7TER6UG0yoWqxQT5cw');
             //Configuration::updateValue('DatacapAccountKey', '');
                         
             $accountKey = Configuration::get('DatacapAccountKey');
 
             if(empty($accountKey)) {
-                $newInfo = false; // AcquireApiKey will also generate newkeys prevent double calls
+                $rotateKey = false; // AcquireApiKey will also generate newkeys prevent double calls
                 $this->logInfo('Generated Key');
                  $curl = curl_init();
                  curl_setopt_array($curl, array(
@@ -173,7 +182,7 @@ class PositivePayment extends PaymentModule
                 }   
             }
             
-            if ($newInfo) {
+            if ($rotateKey) {
                 $this->logInfo('Rotating Key');
                 $password = base64_encode($merchantId.':'.$accountKey);
                 $curl = curl_init();
@@ -222,7 +231,8 @@ class PositivePayment extends PaymentModule
            'MERCHANT_ID' => Configuration::get('MERCHANT_ID'),
            'PAY_API_PUBLIC_KEY' => Configuration::get('PAY_API_PUBLIC_KEY'),
            'POS_DISPLAY_TITLE' => Configuration::get('POS_DISPLAY_TITLE'),
-           'POSITIVEPAYLOGO_CONFIG_OPTION' => (int) Configuration::get('POSITIVEPAYLOGO_CONFIG_OPTION')
+           'POSITIVEPAYLOGO_CONFIG_OPTION' => (int) Configuration::get('POSITIVEPAYLOGO_CONFIG_OPTION'),
+           'checked' =>  (int) Configuration::get('POSITIVEPAYLOGO_CONFIG_OPTION')
         ));
 
         return $this->display(__FILE__, 'views/templates/admin/configure.tpl');
@@ -701,7 +711,10 @@ class PositivePayment extends PaymentModule
             ],
         ]);
         $externalOption->setAdditionalInformation($this->context->smarty->fetch('module:positivepayment/views/templates/front/paymentOptionExternal.tpl'));
-        $externalOption->setLogo(Media::getMediaPath(_PS_MODULE_DIR_ . $this->name . '/views/img/option/positive_log_color.svg'));
+        
+        if ((int)Configuration::get('POSITIVEPAYLOGO_CONFIG_OPTION') == 1) {
+            $externalOption->setLogo(Media::getMediaPath(_PS_MODULE_DIR_ . $this->name . '/views/img/option/positive_log_color.svg'));
+        }
 
         return $externalOption;
     }
