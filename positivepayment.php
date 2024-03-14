@@ -114,14 +114,14 @@ class PositivePayment extends PaymentModule
                 $rotateKey = true;
             }
 
-            // DatacapAccountKey changed process new one
-            if (Tools::getValue('DatacapAccountKey') != Configuration::get('DatacapAccountKey')){
+            // PAY_API_PUBLIC_KEY changed process new one
+            if (Tools::getValue('PAY_API_PUBLIC_KEY') != Configuration::get('PAY_API_PUBLIC_KEY')){
                 $rotateKey = true;
             }
 
             // MerchantId AND Datacap key changed get new keys changed process new one
             if (Tools::getValue('merchantId') != Configuration::get('MERCHANT_ID') && 
-                    Tools::getValue('DatacapAccountKey') != Configuration::get('DatacapAccountKey')) {
+                    Tools::getValue('PAY_API_PUBLIC_KEY') != Configuration::get('PAY_API_PUBLIC_KEY')) {
                 $accountKey = '';
                 $rotateKey = false;
             } else {
@@ -142,7 +142,8 @@ class PositivePayment extends PaymentModule
             $this->context->smarty->assign(array(
                 'checked' =>  (int) Configuration::get('POSITIVEPAYLOGO_CONFIG_OPTION')
              ));
-            //Configuration::updateValue('DatacapAccountKey', 'STkJz12REH6vn6iPYcqbtzGQ0O-lxXzclh4R9yQc9oz91ccRplybAf4-CeXKzQNGCwnv7TER6UG0yoWqxQT5cw');
+            
+             //Configuration::updateValue('DatacapAccountKey', 'mBWIxi2t-TdX9ZV0eY1g5N29y2SM06Iqceoiz3z8Xomh8Clz8cxzNV34BYTC4w04UyOrTjypWxfv5rvs5OSQiQ');
             //Configuration::updateValue('DatacapAccountKey', '');
                         
             $accountKey = Configuration::get('DatacapAccountKey');
