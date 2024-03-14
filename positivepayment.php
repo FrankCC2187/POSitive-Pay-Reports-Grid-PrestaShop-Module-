@@ -110,12 +110,9 @@ class PositivePayment extends PaymentModule
             $rotateKey = false;
 
             // MerchantId changed process new one
-            if (Tools::getValue('merchantId') != Configuration::get('MERCHANT_ID')){
-                $rotateKey = true;
-            }
-
             // PAY_API_PUBLIC_KEY changed process new one
-            if (Tools::getValue('PAY_API_PUBLIC_KEY') != Configuration::get('PAY_API_PUBLIC_KEY')){
+            if (Tools::getValue('merchantId') != Configuration::get('MERCHANT_ID') ||
+                Tools::getValue('payAPIPublicKey') != Configuration::get('PAY_API_PUBLIC_KEY')){
                 $rotateKey = true;
             }
 
