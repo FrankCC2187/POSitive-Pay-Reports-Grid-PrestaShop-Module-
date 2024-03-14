@@ -32,6 +32,7 @@ html, body, .container-table {
 }
 .credit-card-box label {
     display: block;
+    text-align: center;
 }
 .credit-card-box .display-table {
     display: table;
@@ -95,6 +96,8 @@ html, body, .container-table {
     color: #333;
     background-color: #f5f5f5;
     border-color: #ddd;
+    width: 100%;
+    max-width: 400px;
   }
   .panel-heading {
     padding: 10px 15px;

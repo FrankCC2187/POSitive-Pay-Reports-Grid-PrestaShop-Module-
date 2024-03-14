@@ -23,7 +23,9 @@
   <section id="positivepayment-external">
     <form id="payment_form" action="{$action}" method="post" class="form-horizontal mb-1">
       <div class="container container-table">
-          <div class="row vertical-center-row" style="padding-top: 25px; width: 100%; display: flex; justify-content: center;">
+        <span id="amount_displayHTML" 
+            style="margin: auto;display: block;padding-right: 30px;text-align: center;font-size: xx-large;font-weight: bold;">Total: {$amount|format_currency:USD}</span>  
+           <div class="row vertical-center-row" style="padding-top: 25px; width: 100%; display: flex; justify-content: center;">
               <div class="col-xs-8 col-md-4 col-md-offset-4" style="border-style: solid; border-width: thin; background-color: #f5f5f5; border-color: #ddd; padding: 0px;border-radius: 10px;">
                   <div class="panel panel-default credit-card-box" style="background: white;border-radius: 10px;">
                       <div class="panel-heading display-table">
@@ -39,7 +41,7 @@
                               <div class="row" style="padding: 10px;">
                                   <div class="col-xs-12">
                                       <div class="form-group">
-                                          <label for="cardNumber"><b>Card Number</b></label>
+                                          <label for="cardNumber" style="text-align: left; !important"><b>Card Number</b></label>
                                           <div class="input-group">
                                               <input type="tel" class="form-control" data-token="card_number" placeholder="Valid Card Number" style="height: 42px;" required autofocus />
                                               <input type="hidden" id="payment_token" />
@@ -109,13 +111,15 @@
     }
     // Function to call for tokenization
     var tokenize = function(formName) {
-        DatacapWebToken.requestToken("a936aa6a2f4645278a63328c0c9594bc", formName, tokenCallback);
+        var tokenHTML = document.getElementById("publicKey_target").textContent; 
+        DatacapWebToken.requestToken(tokenHTML, formName, tokenCallback);
     }
   </script>
 
   <span id="merchantId_target" style="display: none;">{$merchantId}</span>
   <span id="base64_target" style="display: none;">{$base64Value}</span>
   <span id="amount_target" style="display: none;">{$amount}</span>
+  <span id="publicKey_target" style="display: none;">{$payAPIPublicKey}</span>
 
   <script>
     var processEMVTransaction = function(token) {
