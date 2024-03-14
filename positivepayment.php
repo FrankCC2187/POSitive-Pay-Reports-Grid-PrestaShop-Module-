@@ -103,8 +103,6 @@ class PositivePayment extends PaymentModule
      */
     public function getContent()
     {
-        // Redirect to our ModuleAdminController when click on Configure button
-        //Tools::redirectAdmin($this->context->link->getAdminLink(static::MODULE_ADMIN_CONTROLLER));
         if(Tools::isSubmit('save'))
         {   
             $rotateKey = false;
@@ -118,7 +116,7 @@ class PositivePayment extends PaymentModule
 
             // MerchantId AND Datacap key changed get new keys changed process new one
             if (Tools::getValue('merchantId') != Configuration::get('MERCHANT_ID') && 
-                    Tools::getValue('PAY_API_PUBLIC_KEY') != Configuration::get('PAY_API_PUBLIC_KEY')) {
+                    Tools::getValue('payAPIPublicKey') != Configuration::get('PAY_API_PUBLIC_KEY')) {
                 $accountKey = '';
                 $rotateKey = false;
             } else {
@@ -139,15 +137,10 @@ class PositivePayment extends PaymentModule
             $this->context->smarty->assign(array(
                 'checked' =>  (int) Configuration::get('POSITIVEPAYLOGO_CONFIG_OPTION')
              ));
-            
-             //Configuration::updateValue('DatacapAccountKey', 'mBWIxi2t-TdX9ZV0eY1g5N29y2SM06Iqceoiz3z8Xomh8Clz8cxzNV34BYTC4w04UyOrTjypWxfv5rvs5OSQiQ');
-            //Configuration::updateValue('DatacapAccountKey', '');
-                        
-            $accountKey = Configuration::get('DatacapAccountKey');
 
             if(empty($accountKey)) {
                 $rotateKey = false; // AcquireApiKey will also generate newkeys prevent double calls
-                $this->logInfo('Generated Key');
+                $this->logInfo('Generating Key');
                  $curl = curl_init();
                  curl_setopt_array($curl, array(
                  CURLOPT_URL => 'https://pay-cert.dcap.com/v2/Admin/AcquireInitialApiKey',
@@ -167,17 +160,16 @@ class PositivePayment extends PaymentModule
                  ),
                 ));
     
+                $this->logInfo('Hitting Datacap API...');
                 $response = curl_exec($curl);
                 curl_close($curl);            
     
-                $this->logInfo('hittingAPI');
-    
                 // work with $response here:
-                $jsonData = $response;//"{\"ResponseOrigin\": \"DSILogicEngine\",\"ReturnCode\": \"000000\",\"Status\": \"Success\",\"Message\": \"Success\",\"ApiKey\": \"51hd9YImmF2aXcDN8i9_DmgkNdUYHoaB9AYrP-EG0Ea-VcmFxPvuSMkBLawiW1UHlZy6AXGVzlVr4bu-ZebqDg\"}";//json_decode($response,true);
+                $jsonData = $response;
                 $jsonArray = json_decode($jsonData, true);
-                $this->logInfo($response);
 
                 if ($jsonArray['Message'] != 'Success') {
+                    $this->logInfo($response);  // Log the specific error 
                     echo '<style>#infoPart1{visibility: hidden;}</style>';
                     echo '<style>#infoPart2{visibility: visible !important;}</style>';
                 } else {
@@ -209,18 +201,16 @@ class PositivePayment extends PaymentModule
                 ),
                 ));
 
+                $this->logInfo('Hitting Datacap API...');
                 $response = curl_exec($curl);
                 curl_close($curl); 
-    
-                $this->logInfo('hittingAPI');
 
                 // work with $response here:
                 $jsonData = $response;
-                $this->logInfo($response);
                 $jsonArray = json_decode($jsonData, true);
 
-                $this->logInfo($jsonArray['Message']);
                 if ($jsonArray['Message'] != 'Success') {
+                    $this->logInfo($response);  // Log the specific error 
                     echo '<style>#infoPart1{visibility: hidden;}</style>';
                     echo '<style>#infoPart2{visibility: visible !important;}</style>';
                 } else {
