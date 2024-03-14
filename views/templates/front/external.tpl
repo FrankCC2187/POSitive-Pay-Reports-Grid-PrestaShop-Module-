@@ -25,8 +25,8 @@
       <div class="container container-table">
         <span id="amount_displayHTML" 
             style="margin: auto;display: block;padding-right: 30px;text-align: center;font-size: xx-large;font-weight: bold;">Total: {$amount|format_currency:USD}</span>  
-           <div class="row vertical-center-row" style="padding-top: 25px; width: 100%; display: flex; justify-content: center;">
-              <div class="col-xs-8 col-md-4 col-md-offset-4" style="border-style: solid; border-width: thin; background-color: #f5f5f5; border-color: #ddd; padding: 0px;border-radius: 10px;">
+           <div class="row vertical-center-row" style="display: flex; justify-content: center;">
+              <div class="col-xs-8 col-md-4 col-md-offset-4" style="border-style: solid; border-width: thin; background-color: #f5f5f5; border-color: #ddd; padding: 0px;border-radius: 10px;max-width: 400px;width: 100%;">
                   <div class="panel panel-default credit-card-box" style="background: white;border-radius: 10px;">
                       <div class="panel-heading display-table">
                           <div style="padding-top: 10px;">

@@ -21,6 +21,15 @@
                   <input type="radio" name="posDisplayImage" id="POSITIVEPAYLOGO_CONFIG_OPTION_off" value="0"  {if {$checked} == 0} checked="checked"{/if}">
                   <label for="POSITIVEPAYLOGO_CONFIG_OPTION">Disabled</label><a class="slide-button btn"></a>
 								</span>
+                <br />               
+                <label>{l s='Log Transaction' mod='positivepayment'}</label>
+								<br />
+                <span class="switch prestashop-switch fixed-width-lg">
+                  <input type="radio" name="posLogInfo" id="POSITIVEPAY_CONFIG_LOG_on" value="1"  {if {$checkedLog} == 1} checked="checked"{/if}">
+                  <label for="POSITIVEPAY_CONFIG_LOG">Enabled</label>
+                  <input type="radio" name="posLogInfo" id="POSITIVEPAY_CONFIG_LOG_on" value="0"  {if {$checkedLog} == 0} checked="checked"{/if}">
+                  <label for="POSITIVEPAY_CONFIG_LOG">Disabled</label><a class="slide-button btn"></a>
+								</span>
                 <br />
                 <div id="infoPart2" style="visibility: hidden">
 					<label for="opsuiteApiUrlBad">{l s='DATACAP token initialization failed, Unable to Acquire Initial Api Key' mod='positivepayment'}</label>

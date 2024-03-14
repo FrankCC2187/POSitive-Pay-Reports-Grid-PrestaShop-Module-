@@ -69,6 +69,7 @@ class PositivePayment extends PaymentModule
         parent::__construct();
         
         $checked = (int) Configuration::get('POSITIVEPAYLOGO_CONFIG_OPTION');
+        $checkedLog = (int) Configuration::get('POSITIVEPAY_CONFIG_LOG');
         $this->displayName = $this->l('POSitive Payment Module');
         $this->description = $this->l('Sets up module to enable and receive POSitive Payment');
     }
@@ -103,8 +104,15 @@ class PositivePayment extends PaymentModule
      */
     public function getContent()
     {
+        // Default to true on logging
+        if(empty((int) Configuration::get('POSITIVEPAY_CONFIG_LOG'))) {
+            $checkedLog = 1;
+            Configuration::updateValue('POSITIVEPAY_CONFIG_LOG', 1);
+        }
+
         if(Tools::isSubmit('save'))
         {   
+            $this->logInfo('Saving config..');  // Log the message 
             $rotateKey = false;
 
             // MerchantId changed process new one
@@ -134,8 +142,13 @@ class PositivePayment extends PaymentModule
                         
             Configuration::updateValue('POSITIVEPAYLOGO_CONFIG_OPTION', (int) Tools::getValue('posDisplayImage'));
             $checked = (int) Configuration::get('POSITIVEPAYLOGO_CONFIG_OPTION');
+            
+            Configuration::updateValue('POSITIVEPAY_CONFIG_LOG', (int) Tools::getValue('posLogInfo'));
+            $checkedLog = (int) Configuration::get('POSITIVEPAY_CONFIG_LOG');
+
             $this->context->smarty->assign(array(
-                'checked' =>  (int) Configuration::get('POSITIVEPAYLOGO_CONFIG_OPTION')
+                'checked' =>  (int) Configuration::get('POSITIVEPAYLOGO_CONFIG_OPTION'),
+                'checkedLog' =>  (int) Configuration::get('POSITIVEPAY_CONFIG_LOG')
              ));
 
             if(empty($accountKey)) {
@@ -167,6 +180,7 @@ class PositivePayment extends PaymentModule
                 // work with $response here:
                 $jsonData = $response;
                 $jsonArray = json_decode($jsonData, true);
+                $this->logInfo($response);  // Log the message 
 
                 if ($jsonArray['Message'] != 'Success') {
                     $this->logInfo($response);  // Log the specific error 
@@ -205,6 +219,7 @@ class PositivePayment extends PaymentModule
                 $response = curl_exec($curl);
                 curl_close($curl); 
 
+                $this->logInfo($response);  // Log the message 
                 // work with $response here:
                 $jsonData = $response;
                 $jsonArray = json_decode($jsonData, true);
@@ -226,7 +241,8 @@ class PositivePayment extends PaymentModule
            'PAY_API_PUBLIC_KEY' => Configuration::get('PAY_API_PUBLIC_KEY'),
            'POS_DISPLAY_TITLE' => Configuration::get('POS_DISPLAY_TITLE'),
            'POSITIVEPAYLOGO_CONFIG_OPTION' => (int) Configuration::get('POSITIVEPAYLOGO_CONFIG_OPTION'),
-           'checked' =>  (int) Configuration::get('POSITIVEPAYLOGO_CONFIG_OPTION')
+           'checked' =>  (int) Configuration::get('POSITIVEPAYLOGO_CONFIG_OPTION'),
+           'checkedLog' =>  (int) Configuration::get('POSITIVEPAY_CONFIG_LOG')
         ));
 
         return $this->display(__FILE__, 'views/templates/admin/configure.tpl');
@@ -234,7 +250,7 @@ class PositivePayment extends PaymentModule
     // Function to log info messages
     protected function logInfo($message)
     {
-        if (class_exists('PrestaShopLogger')) {
+        if (class_exists('PrestaShopLogger') && (int)Configuration::get('POSITIVEPAY_CONFIG_LOG') == 1) {
             PrestaShopLogger::addLog($message, 1, null, 'PositivePayment', 1);
         }
     }
