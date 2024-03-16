@@ -10,6 +10,9 @@ links:
   - name: null
     type: REPOSITORY
     url: 'https://bitbucket.org/ptpos/positivepayprestashop'
+  - name: Development
+    type: PROJECT
+    url: 'https://opsuite.atlassian.net/browse/DEV'
 relationships: {}
 labels:
   - bitbucket-import
