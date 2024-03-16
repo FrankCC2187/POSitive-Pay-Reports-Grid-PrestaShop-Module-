@@ -7,7 +7,7 @@ ownerId: 'ari:cloud:teams::team/cff71622-b31e-4007-98bd-2b199cce5319'
 fields:
   tier: 4
 links:
-  - name: null
+  - name: positivepayprestashop
     type: REPOSITORY
     url: 'https://bitbucket.org/ptpos/positivepayprestashop'
   - name: Development
