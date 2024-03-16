@@ -1,0 +1,19 @@
+name: PositivePayPrestashop
+id: 'ari:cloud:compass:639f2bf0-06f0-4f7d-9776-9d7bf7c0d1b2:component/e6338527-c96e-44cc-8d11-96bada700a59/6ffbcb24-02cd-461a-8294-e86f8e9ebe2f'
+description: null
+configVersion: 1
+typeId: APPLICATION
+ownerId: 'ari:cloud:teams::team/cff71622-b31e-4007-98bd-2b199cce5319'
+fields:
+  tier: 4
+links:
+  - name: null
+    type: REPOSITORY
+    url: 'https://bitbucket.org/ptpos/positivepayprestashop'
+relationships: {}
+labels:
+  - bitbucket-import
+customFields: null
+
+# Learn more about formatting compass.yml:
+# https://go.atlassian.com/compass-yml-format
