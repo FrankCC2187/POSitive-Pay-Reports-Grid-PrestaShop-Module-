@@ -36,9 +36,13 @@
 				</div>
         </div>
         <div class="panel-footer">
-            <button type="submit" name="save" class="btn btn-default pull-right">
+            <button type="submit" value="saveButton" name="saveButton" class="btn btn-default pull-right">
                 <i class="process-icon-save"></i>
                 {l s="Save" mod="positivepayment"}
+            </button>
+            <button type="submit" value="rotateButton" name="rotateButton" class="btn btn-default pull-right" {if {$hideRotateButton} == 1} style="display:none;" "{/if}">
+                <i class="process-icon-save"></i>
+                {l s="Rotate Keys" mod="positivepayment"}
             </button>
         </div>
     </div>

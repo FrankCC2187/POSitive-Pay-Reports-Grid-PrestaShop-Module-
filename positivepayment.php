@@ -70,6 +70,7 @@ class PositivePayment extends PaymentModule
         
         $checked = (int) Configuration::get('POSITIVEPAYLOGO_CONFIG_OPTION');
         $checkedLog = (int) Configuration::get('POSITIVEPAY_CONFIG_LOG');
+        $hideRotateButton = 1;
         $this->displayName = $this->l('POSitive Payment Module');
         $this->description = $this->l('Sets up module to enable and receive POSitive Payment');
     }
@@ -104,55 +105,90 @@ class PositivePayment extends PaymentModule
      */
     public function getContent()
     {
+        // Hide rotate on NEW or empty datacap key
+        if(empty(Configuration::get('DatacapAccountKey'))) {
+            $this->context->smarty->assign(array(
+                'hideRotateButton' =>  1
+             ));
+        } else {
+            $this->context->smarty->assign(array(
+                'hideRotateButton' =>  0
+             ));
+        }
+
         // Default to true on logging
         if(empty((int) Configuration::get('POSITIVEPAY_CONFIG_LOG'))) {
             $checkedLog = 1;
             Configuration::updateValue('POSITIVEPAY_CONFIG_LOG', 1);
         }
+        
+        if(Tools::isSubmit('rotateButton'))
+        {  
+            $this->logInfo('Rotating Key');
+            $merchantId = Tools::getValue('merchantId');    
+            $payAPIPublicKey = Tools::getValue('payAPIPublicKey');    
+            $posPayDisplayTitle = Tools::getValue('posPayDisplayTitle');
 
-        if(Tools::isSubmit('save'))
+            $this->updateConfigValues();
+
+            $checked = (int) Configuration::get('POSITIVEPAYLOGO_CONFIG_OPTION');            
+            $checkedLog = (int) Configuration::get('POSITIVEPAY_CONFIG_LOG');
+            $accountKey = Configuration::get('DatacapAccountKey');
+
+            $password = base64_encode($merchantId.':'.$accountKey);
+            $curl = curl_init();
+
+            curl_setopt_array($curl, array(
+            CURLOPT_URL => 'https://pay-cert.dcap.com/v2/Admin/AcquireApiKey',
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_ENCODING => '',
+            CURLOPT_MAXREDIRS => 10,
+            CURLOPT_TIMEOUT => 0,
+            CURLOPT_FOLLOWLOCATION => true,
+            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+            CURLOPT_CUSTOMREQUEST => 'POST',
+            CURLOPT_POSTFIELDS =>'{
+                "PayAPIPublicKey": "'.$payAPIPublicKey.'"
+            }',
+            CURLOPT_HTTPHEADER => array(
+                'Authorization: Basic '.$password.'',
+                'Content-Type: application/json'
+            ),
+            ));
+
+            $this->logInfo('Hitting Datacap API...');
+            $response = curl_exec($curl);
+            curl_close($curl); 
+
+            //$this->logInfo($response);  // Log the message 
+            // work with $response here:
+            $jsonData = $response;
+            $jsonArray = json_decode($jsonData, true);
+
+            if ($jsonArray['Message'] != 'Success') {
+                $this->logInfo($response);  // Log the specific error 
+                echo '<style>#infoPart1{visibility: hidden;}</style>';
+                echo '<style>#infoPart2{visibility: visible !important;}</style>';
+            } else {
+                $accountKey = $jsonArray['ApiKey'];
+                Configuration::updateValue('DatacapAccountKey', $accountKey);
+            } 
+        }
+
+        if(Tools::isSubmit('saveButton'))
         {   
             $this->logInfo('Saving config..');  // Log the message 
-            $rotateKey = false;
-
-            // MerchantId changed process new one
-            // PAY_API_PUBLIC_KEY changed process new one
-            if (Tools::getValue('merchantId') != Configuration::get('MERCHANT_ID') ||
-                Tools::getValue('payAPIPublicKey') != Configuration::get('PAY_API_PUBLIC_KEY')){
-                $rotateKey = true;
-            }
-
-            // MerchantId AND Datacap key changed get new keys changed process new one
-            if (Tools::getValue('merchantId') != Configuration::get('MERCHANT_ID') && 
-                    Tools::getValue('payAPIPublicKey') != Configuration::get('PAY_API_PUBLIC_KEY')) {
-                $accountKey = '';
-                $rotateKey = false;
-            } else {
-                $accountKey = Configuration::get('DatacapAccountKey');
-            }
-
-            $merchantId = Tools::getValue('merchantId');
-            Configuration::updateValue('MERCHANT_ID', $merchantId);
-
-            $payAPIPublicKey = Tools::getValue('payAPIPublicKey');
-            Configuration::updateValue('PAY_API_PUBLIC_KEY', $payAPIPublicKey);   
-
+            $merchantId = Tools::getValue('merchantId');    
+            $payAPIPublicKey = Tools::getValue('payAPIPublicKey');    
             $posPayDisplayTitle = Tools::getValue('posPayDisplayTitle');
-            Configuration::updateValue('POS_DISPLAY_TITLE', $posPayDisplayTitle);  
-                        
-            Configuration::updateValue('POSITIVEPAYLOGO_CONFIG_OPTION', (int) Tools::getValue('posDisplayImage'));
-            $checked = (int) Configuration::get('POSITIVEPAYLOGO_CONFIG_OPTION');
-            
-            Configuration::updateValue('POSITIVEPAY_CONFIG_LOG', (int) Tools::getValue('posLogInfo'));
+
+            $this->updateConfigValues();
+
+            $checked = (int) Configuration::get('POSITIVEPAYLOGO_CONFIG_OPTION');            
             $checkedLog = (int) Configuration::get('POSITIVEPAY_CONFIG_LOG');
-
-            $this->context->smarty->assign(array(
-                'checked' =>  (int) Configuration::get('POSITIVEPAYLOGO_CONFIG_OPTION'),
-                'checkedLog' =>  (int) Configuration::get('POSITIVEPAY_CONFIG_LOG')
-             ));
-
+            $accountKey = Configuration::get('DatacapAccountKey');
+            
             if(empty($accountKey)) {
-                $rotateKey = false; // AcquireApiKey will also generate newkeys prevent double calls
                 $this->logInfo('Generating Key');
                  $curl = curl_init();
                  curl_setopt_array($curl, array(
@@ -187,51 +223,12 @@ class PositivePayment extends PaymentModule
                     echo '<style>#infoPart1{visibility: hidden;}</style>';
                     echo '<style>#infoPart2{visibility: visible !important;}</style>';
                 } else {
+                    $this->context->smarty->assign(array(
+                        'hideRotateButton' =>  0
+                     ));
                     $accountKey = $jsonArray['ApiKey'];
                     Configuration::updateValue('DatacapAccountKey', $accountKey);
                 }   
-            }
-            
-            if ($rotateKey) {
-                $this->logInfo('Rotating Key');
-                $password = base64_encode($merchantId.':'.$accountKey);
-                $curl = curl_init();
-
-                curl_setopt_array($curl, array(
-                CURLOPT_URL => 'https://pay-cert.dcap.com/v2/Admin/AcquireApiKey',
-                CURLOPT_RETURNTRANSFER => true,
-                CURLOPT_ENCODING => '',
-                CURLOPT_MAXREDIRS => 10,
-                CURLOPT_TIMEOUT => 0,
-                CURLOPT_FOLLOWLOCATION => true,
-                CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-                CURLOPT_CUSTOMREQUEST => 'POST',
-                CURLOPT_POSTFIELDS =>'{
-                    "PayAPIPublicKey": "'.$payAPIPublicKey.'"
-                }',
-                CURLOPT_HTTPHEADER => array(
-                    'Authorization: Basic '.$password.'',
-                    'Content-Type: application/json'
-                ),
-                ));
-
-                $this->logInfo('Hitting Datacap API...');
-                $response = curl_exec($curl);
-                curl_close($curl); 
-
-                $this->logInfo($response);  // Log the message 
-                // work with $response here:
-                $jsonData = $response;
-                $jsonArray = json_decode($jsonData, true);
-
-                if ($jsonArray['Message'] != 'Success') {
-                    $this->logInfo($response);  // Log the specific error 
-                    echo '<style>#infoPart1{visibility: hidden;}</style>';
-                    echo '<style>#infoPart2{visibility: visible !important;}</style>';
-                } else {
-                    $accountKey = $jsonArray['ApiKey'];
-                    Configuration::updateValue('DatacapAccountKey', $accountKey);
-                } 
             }
         }
 
@@ -253,6 +250,21 @@ class PositivePayment extends PaymentModule
         if (class_exists('PrestaShopLogger') && (int)Configuration::get('POSITIVEPAY_CONFIG_LOG') == 1) {
             PrestaShopLogger::addLog($message, 1, null, 'PositivePayment', 1);
         }
+    }
+
+    public function updateConfigValues()
+    {
+        Configuration::updateValue('MERCHANT_ID', Tools::getValue('merchantId'));
+        Configuration::updateValue('PAY_API_PUBLIC_KEY', Tools::getValue('payAPIPublicKey'));  
+        Configuration::updateValue('POS_DISPLAY_TITLE', Tools::getValue('posPayDisplayTitle'));       
+
+        Configuration::updateValue('POSITIVEPAYLOGO_CONFIG_OPTION', (int) Tools::getValue('posDisplayImage'));        
+        Configuration::updateValue('POSITIVEPAY_CONFIG_LOG', (int) Tools::getValue('posLogInfo'));
+
+        $this->context->smarty->assign(array(
+            'checked' =>  (int) Configuration::get('POSITIVEPAYLOGO_CONFIG_OPTION'),
+            'checkedLog' =>  (int) Configuration::get('POSITIVEPAY_CONFIG_LOG')
+            ));
     }
 
     /**
