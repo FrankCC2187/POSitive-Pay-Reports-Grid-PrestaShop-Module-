@@ -135,61 +135,46 @@ class PositivePayment extends PaymentModule
             $checkedLog = (int) Configuration::get('POSITIVEPAY_CONFIG_LOG');
             $accountKey = Configuration::get('DatacapAccountKey');
 
-            $password = base64_encode($merchantId.':'.$accountKey);
-            $curl = curl_init();
-
-            curl_setopt_array($curl, array(
-            CURLOPT_URL => 'https://pay-cert.dcap.com/v2/Admin/AcquireApiKey',
-            CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_ENCODING => '',
-            CURLOPT_MAXREDIRS => 10,
-            CURLOPT_TIMEOUT => 0,
-            CURLOPT_FOLLOWLOCATION => true,
-            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-            CURLOPT_CUSTOMREQUEST => 'POST',
-            CURLOPT_POSTFIELDS =>'{
-                "PayAPIPublicKey": "'.$payAPIPublicKey.'"
-            }',
-            CURLOPT_HTTPHEADER => array(
-                'Authorization: Basic '.$password.'',
-                'Content-Type: application/json'
-            ),
-            ));
-
-            $this->logInfo('Hitting Datacap API...');
-            $response = curl_exec($curl);
-            curl_close($curl); 
-
-            //$this->logInfo($response);  // Log the message 
-            // work with $response here:
-            $jsonData = $response;
-            $jsonArray = json_decode($jsonData, true);
-
-            if ($jsonArray['Message'] != 'Success') {
-                $this->logInfo($response);  // Log the specific error 
-                echo '<style>#infoPart1{visibility: hidden;}</style>';
-                echo '<style>#infoPart2{visibility: visible !important;}</style>';
-            } else {
-                $accountKey = $jsonArray['ApiKey'];
-                Configuration::updateValue('DatacapAccountKey', $accountKey);
-            } 
+            $password = base64_encode($merchantId.':'.$accountKey);            
+            $this->rotateKeyMethod($merchantId, $accountKey, $payAPIPublicKey, $password);            
         }
 
         if(Tools::isSubmit('saveButton'))
         {   
             $this->logInfo('Saving config..');  // Log the message 
+            $rotateKey = false;
+
             $merchantId = Tools::getValue('merchantId');    
             $payAPIPublicKey = Tools::getValue('payAPIPublicKey');    
             $posPayDisplayTitle = Tools::getValue('posPayDisplayTitle');
+
+            // MerchantId changed process new one
+            // PAY_API_PUBLIC_KEY changed process new one
+            if (Tools::getValue('merchantId') != Configuration::get('MERCHANT_ID') ||
+                Tools::getValue('payAPIPublicKey') != Configuration::get('PAY_API_PUBLIC_KEY')){
+                $rotateKey = true;
+                $this->logInfo('New Info Rotating Key..');  // Log the message 
+            }
+
+            // MerchantId AND Datacap key changed get new keys changed process new one
+            if (Tools::getValue('merchantId') != Configuration::get('MERCHANT_ID') && 
+                    Tools::getValue('payAPIPublicKey') != Configuration::get('PAY_API_PUBLIC_KEY')) {
+                $accountKey = '';
+                $rotateKey = false;
+                $this->logInfo('Form Reset Grabbing Initial Key..');  // Log the message 
+            } else {
+                $accountKey = Configuration::get('DatacapAccountKey');
+            }
 
             $this->updateConfigValues();
 
             $checked = (int) Configuration::get('POSITIVEPAYLOGO_CONFIG_OPTION');            
             $checkedLog = (int) Configuration::get('POSITIVEPAY_CONFIG_LOG');
-            $accountKey = Configuration::get('DatacapAccountKey');
+            //$accountKey = Configuration::get('DatacapAccountKey');
             
             if(empty($accountKey)) {
                 $this->logInfo('Generating Key');
+                $rotateKey = false;
                  $curl = curl_init();
                  curl_setopt_array($curl, array(
                  CURLOPT_URL => 'https://pay-cert.dcap.com/v2/Admin/AcquireInitialApiKey',
@@ -229,6 +214,10 @@ class PositivePayment extends PaymentModule
                     $accountKey = $jsonArray['ApiKey'];
                     Configuration::updateValue('DatacapAccountKey', $accountKey);
                 }   
+            } 
+
+            if ($rotateKey) {
+                $this->rotateKeyMethod($merchantId, $accountKey, $payAPIPublicKey, $password);
             }
         }
 
@@ -266,6 +255,49 @@ class PositivePayment extends PaymentModule
             'checkedLog' =>  (int) Configuration::get('POSITIVEPAY_CONFIG_LOG')
             ));
     }
+
+    public function rotateKeyMethod($merchantId, $accountKey, $payAPIPublicKey, $password)
+    {
+        $this->logInfo('Rotating Key');
+        $password = base64_encode($merchantId.':'.$accountKey);
+        $curl = curl_init();
+
+        curl_setopt_array($curl, array(
+        CURLOPT_URL => 'https://pay-cert.dcap.com/v2/Admin/AcquireApiKey',
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_ENCODING => '',
+        CURLOPT_MAXREDIRS => 10,
+        CURLOPT_TIMEOUT => 0,
+        CURLOPT_FOLLOWLOCATION => true,
+        CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+        CURLOPT_CUSTOMREQUEST => 'POST',
+        CURLOPT_POSTFIELDS =>'{
+            "PayAPIPublicKey": "'.$payAPIPublicKey.'"
+        }',
+        CURLOPT_HTTPHEADER => array(
+            'Authorization: Basic '.$password.'',
+            'Content-Type: application/json'
+        ),
+        ));
+
+        $this->logInfo('Hitting Datacap API...');
+        $response = curl_exec($curl);
+        curl_close($curl); 
+
+        //$this->logInfo($response);  // Log the message 
+        // work with $response here:
+        $jsonData = $response;
+        $jsonArray = json_decode($jsonData, true);
+
+        if ($jsonArray['Message'] != 'Success') {
+            $this->logInfo($response);  // Log the specific error 
+            echo '<style>#infoPart1{visibility: hidden;}</style>';
+            echo '<style>#infoPart2{visibility: visible !important;}</style>';
+        } else {
+            $accountKey = $jsonArray['ApiKey'];
+            Configuration::updateValue('DatacapAccountKey', $accountKey);
+        } 
+}
 
     /**
      * This hook is used to save additional information will be displayed on BO Order View, Payment block with "Details" button
