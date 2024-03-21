@@ -108,23 +108,7 @@
         //document.getElementById("payment_form").submit();
 
         var logTokenstring = 'DATACAP Token: ' + response.Token;
-        $.ajax({
-            type: 'GET',
-            url: logData,//  + '?fc=module&module=positivepayment&controller=logdata',//'/modules/positivepayment/views/php/logData.php',
-            cache: false,
-            data: 
-            {
-                ajax : true,
-                variable_1 : logTokenstring,
-                action : 'logInfo',
-            },
-            success: function (obj, textstatus) {
-                       alert('success');
-                    },
-            error: function(err) {
-                alert(err);
-            }
-        });
+        logInfo(logTokenstring);
         processEMVTransaction(response.Token);
       }
     }
@@ -163,6 +147,8 @@
 
         $.ajax(settings).done(function (response) {
             if (response.Status == "Approved") {
+                var approvalString = 'Approved Transaction, AuthCode: ' + response.AuthCode + ', InvoiceNo: ' + response.InvoiceNo + ' RefNo:' + response.RefNo;
+                logInfo(approvalString)
                 var submitButton = document.getElementById("submitPayment");
                 submitButton.click();
             } else {
@@ -179,5 +165,28 @@
     };
     </script>
 
+    <script>
+    
+    function logInfo(message)
+    {
+        $.ajax({
+            type: 'GET',
+            url: logData,
+            cache: false,
+            data: 
+            {
+                ajax : true,
+                variable_1 : message,
+                action : 'logInfo',
+            },
+            success: function (obj, textstatus) {
+                       //do nothing it logged
+                    },
+            error: function(err) {
+                //alert(err); debug the error on client side
+            }
+        });
+    }
+    </script>
 <input type="hidden" id="token" />
 {/block}

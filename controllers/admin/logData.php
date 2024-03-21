@@ -26,18 +26,6 @@ class LogDataPositivePaymentController
     // Function to log info messages
     function logInfo($variable_1)
     {
-        PrestaShopLogger::addLog('hitting method', 1, null, 'PositivePayment', 1);
-
-        $message = Tools::getValue('variable_1');
-        if (class_exists('PrestaShopLogger')) {
-            PrestaShopLogger::addLog($message, 1, null, 'PositivePayment', 1);
-        }
-    }
-
-    function displayAjaxLogInfo($variable_1)
-    {
-        PrestaShopLogger::addLog('hitting displat ajax method', 1, null, 'PositivePayment', 1);
-
         $message = Tools::getValue('variable_1');
         if (class_exists('PrestaShopLogger')) {
             PrestaShopLogger::addLog($message, 1, null, 'PositivePayment', 1);
