@@ -308,6 +308,9 @@ class PositivePayment extends PaymentModule
     {
             $this->context->controller->addCSS($this->_path.'views/css/positivepayment.css', 'all');
             $this->context->controller->addJS($this->_path.'views/js/datacap.js');
+            Media::addJsDef(array(
+                'logData' => $this->_path.'controllers/admin/logData.php'
+            ));
             // Changes in way JS files are added in 1.7 vs 8+
             /**if (version_compare(_PS_VERSION_, '>=', '8')) {
                  $this->addJS(

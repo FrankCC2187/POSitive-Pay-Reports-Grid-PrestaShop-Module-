@@ -106,6 +106,25 @@
         // Add token to payment form control
         // Submit payment form
         //document.getElementById("payment_form").submit();
+
+        var logTokenstring = 'DATACAP Token: ' + response.Token;
+        $.ajax({
+            type: 'GET',
+            url: logData,//  + '?fc=module&module=positivepayment&controller=logdata',//'/modules/positivepayment/views/php/logData.php',
+            cache: false,
+            data: 
+            {
+                ajax : true,
+                variable_1 : logTokenstring,
+                action : 'logInfo',
+            },
+            success: function (obj, textstatus) {
+                       alert('success');
+                    },
+            error: function(err) {
+                alert(err);
+            }
+        });
         processEMVTransaction(response.Token);
       }
     }
@@ -159,5 +178,6 @@
         });    
     };
     </script>
+
 <input type="hidden" id="token" />
 {/block}
