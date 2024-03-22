@@ -87,6 +87,8 @@ class PositivePaymentExternalModuleFrontController extends ModuleFrontController
         $this->context->smarty->assign('amount', $amountTotal);
         $this->context->smarty->assign('payAPIPublicKey', $payAPIPublicKey);
         
+        $orderNumber = (int) $this->context->cart->id;
+        $this->context->smarty->assign('orderNumber', $orderNumber);
 
         $this->setTemplate('module:positivepayment/views/templates/front/external.tpl');
     }

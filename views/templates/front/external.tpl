@@ -124,6 +124,7 @@
   <span id="amount_target" style="display: none;">{$amount}</span>
   <span id="publicKey_target" style="display: none;">{$payAPIPublicKey}</span>
 
+  <span id="orderNumber" style="display: none;">{$orderNumber}</span>
   <script>
     var processEMVTransaction = function(token) {
         var amount = document.getElementById("amount_target").textContent; 
@@ -147,7 +148,8 @@
 
         $.ajax(settings).done(function (response) {
             if (response.Status == "Approved") {
-                var approvalString = 'Approved Transaction, AuthCode: ' + response.AuthCode + ', InvoiceNo: ' + response.InvoiceNo + ' RefNo:' + response.RefNo;
+                var orderId = document.getElementById("orderNumber").textContent; 
+                var approvalString = 'Approved Transaction, AuthCode: ' + response.AuthCode + ', Presta OrderId: ' + orderId + ', RefNo:' + response.RefNo;
                 logInfo(approvalString)
                 var submitButton = document.getElementById("submitPayment");
                 submitButton.click();
