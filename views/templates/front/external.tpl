@@ -160,7 +160,9 @@
         }).fail(function(xhr, status, error) {
             // error handling
             // Handle tokenization errors
-            var error = xhr.responseJSON.Message;
+            var responseOrigin = xhr.responseJSON.ResponseOrigin || '';
+            var responseStatus = xhr.responseJSON.Status || '';
+            var error = responseOrigin + ': ' +  'Status - ' + responseStatus + "<br />" + xhr.responseJSON.Message;
             document.getElementById('payment_errors').innerHTML = error;
             document.getElementById('pay_button').disabled = false;
         });    
