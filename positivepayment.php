@@ -19,6 +19,10 @@
  */
 use PrestaShop\PrestaShop\Core\Payment\PaymentOption;
 
+
+//require_once(dirname(__FILE__,5).'/PrestaShopAutoload.php');
+//require_once _PS_CLASS_DIR_.'PrestaShopAutoload.php';
+
 if (!defined('_PS_VERSION_')) {
     exit;
 }
