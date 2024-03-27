@@ -25,7 +25,7 @@
  */
 declare(strict_types=1);
 
-namespace PrestaShop\Module\DemoControllerTabs\Controller\Admin;
+namespace PrestaShop\Module\ReportControllerTabs\Controller\Admin;
 
 use PrestaShopBundle\Controller\Admin\FrameworkBundleAdminController;
 use Symfony\Component\HttpFoundation\Response;
@@ -37,6 +37,6 @@ class MinimalistController extends FrameworkBundleAdminController
      */
     public function indexAction()
     {
-        return $this->render('@Modules/democontrollertabs/views/templates/admin/minimalist.html.twig');
+        return $this->render('@Modules/reportcontrollertabs/views/templates/admin/minimalist.html.twig');
     }
 }

@@ -1,4 +1,4 @@
-# Demo Controller Tabs
+# Report Controller Tabs
 
 ## About
 
@@ -12,7 +12,7 @@ Please note this module is an example only, not a mandatory structure.
  4. Manual Tab creation
  5. Silent Tab creation for other controllers (not visible)
 
-![Demo Controller Tabs Screenshot](democontrollertabs-screenshot.jpeg)
+![Report Controller Tabs Screenshot](reportcontrollertabs-screenshot.jpeg)
 
 ### Supported PrestaShop versions
 
@@ -25,12 +25,12 @@ PrestaShop 1.7.7 to PrestaShop 8.1.
 ## How to install
 
 1. Download or clone module into `modules` directory of your PrestaShop installation
-2. Rename the directory to make sure that module directory is named `democontrollertabs`*
+2. Rename the directory to make sure that module directory is named `reportcontrollertabs`*
 3. `cd` into module's directory and run following commands:
      - `composer install` - to download dependencies into vendor folder
 4. Install module:
   - from Back Office in Module Manager
-  - using the command `php ./bin/console prestashop:module install democontrollertabs`
+  - using the command `php ./bin/console prestashop:module install reportcontrollertabs`
 5. Open the module configuration page to see the example tabs
 
 *Because the name of the directory and the name of the main module file must match.*

@@ -9,12 +9,12 @@ class ComposerStaticInit9b04f024e579597a67b34f149b7eead7
     public static $prefixLengthsPsr4 = array (
         'P' => 
         array (
-            'PrestaShop\\Module\\DemoControllerTabs\\' => 37,
+            'PrestaShop\\Module\\ReportControllerTabs\\' => 37,
         ),
     );
 
     public static $prefixDirsPsr4 = array (
-        'PrestaShop\\Module\\DemoControllerTabs\\' => 
+        'PrestaShop\\Module\\ReportControllerTabs\\' => 
         array (
             0 => __DIR__ . '/../..' . '/src',
         ),

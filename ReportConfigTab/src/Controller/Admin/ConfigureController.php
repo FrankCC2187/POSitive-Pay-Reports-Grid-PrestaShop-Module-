@@ -25,16 +25,16 @@
  */
 declare(strict_types=1);
 
-namespace PrestaShop\Module\DemoControllerTabs\Controller\Admin;
+namespace PrestaShop\Module\ReportControllerTabs\Controller\Admin;
 
-use Prestashop\Module\DemoControllerTabs\Grid\Definition\Factory\ProductGridDefinitionFactory;
+use Prestashop\Module\ReportControllerTabs\Grid\Definition\Factory\ProductGridDefinitionFactory;
 use PrestaShopBundle\Controller\Admin\FrameworkBundleAdminController;
 use PrestaShopBundle\Security\Annotation\AdminSecurity;
 use Symfony\Component\HttpFoundation\Response;
-use PrestaShop\Module\DemoControllerTabs\Grid\Filters\ProductFilters;
+use PrestaShop\Module\ReportControllerTabs\Grid\Filters\ProductFilters;
 class ConfigureController extends FrameworkBundleAdminController
 {
-    const TAB_CLASS_NAME = 'AdminDemoControllerTabsConfigure';
+    const TAB_CLASS_NAME = 'AdminReportControllerTabsConfigure';
 
     /**
      * @AdminSecurity("is_granted('read', request.get('_legacy_controller'))")
@@ -43,19 +43,19 @@ class ConfigureController extends FrameworkBundleAdminController
      */
     public function indexAction(ProductFilters $filters)
     {
-    //     return $this->render('@Modules/democontrollertabs/views/templates/admin/configure.html.twig');
+    //     return $this->render('@Modules/reportcontrollertabs/views/templates/admin/configure.html.twig');
     // }
         
     
-         $quoteGridFactory = $this->get('demo_grid.grid.factory.products');
+         $quoteGridFactory = $this->get('report_grid.grid.factory.products');
          $quoteGrid = $quoteGridFactory->getGrid($filters);
 
      return $this->render(
         
-            '@Modules/democontrollertabs/views/templates/admin/configure.html.twig',
+            '@Modules/reportcontrollertabs/views/templates/admin/configure.html.twig',
          [
              'enableSidebar' => true,
-             'layoutTitle' => $this->trans('Order listing', 'Modules.Demogrid.Admin'),
+             'layoutTitle' => $this->trans('Order listing', 'Modules.Reportgrid.Admin'),
              'quoteGrid' => $this->presentGrid($quoteGrid),
          ]
      );
@@ -75,10 +75,10 @@ class ConfigureController extends FrameworkBundleAdminController
      $responseBuilder = $this->get('prestashop.bundle.grid.response_builder');
 
      return $responseBuilder->buildSearchResponse(
-         $this->get('demo_grid.grid.definition.factory.products'),
+         $this->get('report_grid.grid.definition.factory.products'),
          $request,
          ProductGridDefinitionFactory::GRID_ID,
-         'demo_grid_index'
+         'report_grid_index'
      );
  }
 }

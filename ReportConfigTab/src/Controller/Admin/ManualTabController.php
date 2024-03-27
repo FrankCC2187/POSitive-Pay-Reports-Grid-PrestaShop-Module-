@@ -25,7 +25,7 @@
  */
 declare(strict_types=1);
 
-namespace PrestaShop\Module\DemoControllerTabs\Controller\Admin;
+namespace PrestaShop\Module\ReportControllerTabs\Controller\Admin;
 
 use PrestaShopBundle\Controller\Admin\FrameworkBundleAdminController;
 use PrestaShopBundle\Security\Annotation\AdminSecurity;
@@ -33,15 +33,15 @@ use Symfony\Component\HttpFoundation\Response;
 
 class ManualTabController extends FrameworkBundleAdminController
 {
-    const TAB_CLASS_NAME = 'AdminDemoControllerTabsManualTab';
+    const TAB_CLASS_NAME = 'AdminReportControllerTabsManualTab';
 
     /**
-     * @AdminSecurity("is_granted('read', 'AdminDemoControllerTabsManualTab')")
+     * @AdminSecurity("is_granted('read', 'AdminReportControllerTabsManualTab')")
      *
      * @return Response
      */
     public function indexAction()
     {
-        return $this->render('@Modules/democontrollertabs/views/templates/admin/manual_tab.html.twig');
+        return $this->render('@Modules/reportcontrollertabs/views/templates/admin/manual_tab.html.twig');
     }
 }

@@ -20,7 +20,7 @@
 
 declare(strict_types=1);
 
-namespace PrestaShop\Module\DemoControllerTabs\Grid\Definition\Factory;
+namespace PrestaShop\Module\ReportControllerTabs\Grid\Definition\Factory;
 
 use PrestaShop\PrestaShop\Core\Grid\Column\ColumnCollection;
 use PrestaShop\PrestaShop\Core\Grid\Column\Type\Common\ActionColumn;
@@ -53,7 +53,7 @@ class ProductGridDefinitionFactory extends AbstractGridDefinitionFactory
      */
     protected function getName()
     {
-        return $this->trans('Orders', [], 'Modules.Demogrid.Admin');
+        return $this->trans('Orders', [], 'Modules.Reportgrid.Admin');
     }
 
     /**
@@ -72,14 +72,14 @@ class ProductGridDefinitionFactory extends AbstractGridDefinitionFactory
             )
             ->add(
                 (new DataColumn('reference'))
-                ->setName($this->trans('Reference', [], 'Modules.Demogrid.Admin'))
+                ->setName($this->trans('Reference', [], 'Modules.Reportgrid.Admin'))
                     ->setOptions([
                         'field' => 'reference',
                     ])
             )
            ->add(
                 (new OrderPriceColumn('total_paid'))
-                ->setName($this->trans('Paid', [], 'Modules.Demogrid.Admin'))
+                ->setName($this->trans('Paid', [], 'Modules.Reportgrid.Admin'))
                     ->setOptions([
                         'field' => 'total_paid',
                         'is_paid_field' => 'paid',
@@ -87,14 +87,14 @@ class ProductGridDefinitionFactory extends AbstractGridDefinitionFactory
             )
             ->add(
                 (new DataColumn('invoice_date'))
-                ->setName($this->trans('Date', [], 'Modules.Demogrid.Admin'))
+                ->setName($this->trans('Date', [], 'Modules.Reportgrid.Admin'))
                     ->setOptions([
                         'field' => 'invoice_date',
                     ])
             )
             ->add(
                 (new DataColumn('name'))
-                    ->setName($this->trans('Status', [], 'Modules.Demogrid.Admin'))
+                    ->setName($this->trans('Status', [], 'Modules.Reportgrid.Admin'))
                     ->setOptions([
                         'field' => 'name',
                     ])
@@ -177,7 +177,7 @@ class ProductGridDefinitionFactory extends AbstractGridDefinitionFactory
                         'reset_route_params' => [
                             'filterId' => self::GRID_ID,
                         ],
-                        'redirect_route' => 'demo_grid_index',
+                        'redirect_route' => 'report_grid_index',
                     ])
                     ->setAssociatedColumn('actions')
             )

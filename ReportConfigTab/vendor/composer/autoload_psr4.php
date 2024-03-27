@@ -6,5 +6,5 @@ $vendorDir = dirname(__DIR__);
 $baseDir = dirname($vendorDir);
 
 return array(
-    'PrestaShop\\Module\\DemoControllerTabs\\' => array($baseDir . '/src'),
+    'PrestaShop\\Module\\ReportControllerTabs\\' => array($baseDir . '/src'),
 );

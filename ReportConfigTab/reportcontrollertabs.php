@@ -26,27 +26,27 @@ if (!defined('_PS_VERSION_')) {
 // Needed for install process
 require_once __DIR__ . '/vendor/autoload.php';
 
-use PrestaShop\Module\DemoControllerTabs\Controller\Admin\ConfigureController;
-use PrestaShop\Module\DemoControllerTabs\Controller\Admin\ManualTabController;
+use PrestaShop\Module\ReportControllerTabs\Controller\Admin\ConfigureController;
+use PrestaShop\Module\ReportControllerTabs\Controller\Admin\ManualTabController;
 
-class democontrollertabs extends Module
+class reportcontrollertabs extends Module
 {
     public function __construct()
     {
-        $this->name = 'democontrollertabs';
+        $this->name = 'reportcontrollertabs';
         $this->author = 'PrestaShop';
         $this->version = '1.0.0';
         $this->ps_versions_compliancy = ['min' => '1.7.7', 'max' => '8.99.99'];
 
         parent::__construct();
 
-        $this->displayName = $this->l('Demo Controller Tabs');
+        $this->displayName = $this->l('Report Controller Tabs');
         $this->description = $this->l('Demonstration of Symfony Controllers, Tabs and Permissions');
 
         // See https://devdocs.prestashop.com/1.7/modules/concepts/controllers/admin-controllers/tabs/
         $tabNames = [];
         foreach (Language::getLanguages(true) as $lang) {
-            $tabNames[$lang['locale']] = $this->trans('Positive Payment Report', [], 'Modules.Democontrollertabs.Admin', $lang['locale']);
+            $tabNames[$lang['locale']] = $this->trans('Positive Payment Report', [], 'Modules.Reportcontrollertabs.Admin', $lang['locale']);
         }
         $this->tabs = [
             [
@@ -94,7 +94,7 @@ class democontrollertabs extends Module
         $tab->route_name = 'ps_controller_tabs_manual_tab';
         $tab->name = [];
         foreach (Language::getLanguages() as $lang) {
-            $tab->name[$lang['id_lang']] = $this->trans('Manual Tab controller', [], 'Modules.Democontrollertabs.Admin', $lang['locale']);
+            $tab->name[$lang['id_lang']] = $this->trans('Manual Tab controller', [], 'Modules.Reportcontrollertabs.Admin', $lang['locale']);
         }
         $tab->icon = 'build';
         $tab->id_parent = (int) Tab::getIdFromClassName('SELL');

@@ -20,9 +20,9 @@
 
 declare(strict_types=1);
 
-namespace PrestaShop\Module\DemoControllerTabs\Grid\Filters;
+namespace PrestaShop\Module\ReportControllerTabs\Grid\Filters;
 
-use PrestaShop\Module\DemoControllerTabs\Grid\Definition\Factory\ProductGridDefinitionFactory;
+use PrestaShop\Module\ReportControllerTabs\Grid\Definition\Factory\ProductGridDefinitionFactory;
 use PrestaShop\PrestaShop\Core\Search\Filters;
 
 class ProductFilters extends Filters

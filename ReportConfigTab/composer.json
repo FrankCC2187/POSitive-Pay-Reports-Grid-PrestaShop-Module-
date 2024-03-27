@@ -1,5 +1,5 @@
 {
-  "name": "prestashop/democontrollertabs",
+  "name": "prestashop/reportcontrollertabs",
   "license": "AFL-3.0",
   "authors": [
     {
@@ -12,7 +12,7 @@
   ],
   "autoload": {
     "psr-4": {
-      "PrestaShop\\Module\\DemoControllerTabs\\": "src/"
+      "PrestaShop\\Module\\ReportControllerTabs\\": "src/"
     },
     "config": {
       "prepend-autoloader": false

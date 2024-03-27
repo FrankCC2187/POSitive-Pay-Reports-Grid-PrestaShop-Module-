@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <module>
-    <name>democontrollertabs</name>
-    <displayName><![CDATA[Demo Controller Tabs]]></displayName>
+    <name>reportcontrollertabs</name>
+    <displayName><![CDATA[Report Controller Tabs]]></displayName>
     <version><![CDATA[1.0.0]]></version>
     <description><![CDATA[Demonstration of Symfony Controllers, Tabs and Permissions]]></description>
     <author><![CDATA[PrestaShop]]></author>
