@@ -170,7 +170,6 @@
     </script>
 
     <script>
-    
     function logInfo(message)
     {
         $.ajax({
@@ -192,5 +191,21 @@
         });
     }
     </script>
+
+    <script type="text/javascript">
+    // tpl forms handle enter differently then expected
+    // tab then enter on the form works but enter executes button click
+    // regardless of position leading to potential false enters
+    // block enter unless they are are tabing through the form
+        window.addEventListener('keydown',function(e) {
+            if (e.keyIdentifier=='U+000A' || e.keyIdentifier=='Enter' || e.keyCode==13) {
+                if (e.target.nodeName=='INPUT') {
+                    e.preventDefault();
+                    return false;
+                }
+            }
+        }, true);
+    </script>
+
 <input type="hidden" id="token" />
 {/block}
