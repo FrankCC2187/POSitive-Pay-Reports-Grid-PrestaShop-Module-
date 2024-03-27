@@ -1,5 +1,5 @@
 {
-    "name": "prestashop/demogrid",
+    "name": "prestashop/reportgrid",
     "license": "AFL-3.0",
     "authors": [
         {
@@ -8,7 +8,7 @@
     ],
     "autoload": {
       "psr-4": {
-        "Module\\DemoGrid\\": "src/"
+        "Module\\ReportGrid\\": "src/"
       },
       "config": {
         "prepend-autoloader": false

@@ -1,6 +1,6 @@
 <?php return array(
     'root' => array(
-        'name' => 'prestashop/demogrid',
+        'name' => 'prestashop/reportgrid',
         'pretty_version' => '1.0.0+no-version-set',
         'version' => '1.0.0.0',
         'reference' => NULL,
@@ -10,7 +10,7 @@
         'dev' => true,
     ),
     'versions' => array(
-        'prestashop/demogrid' => array(
+        'prestashop/reportgrid' => array(
             'pretty_version' => '1.0.0+no-version-set',
             'version' => '1.0.0.0',
             'reference' => NULL,

@@ -28,8 +28,8 @@ const psJsDir = path.resolve(psRootDir, 'js');
 
 module.exports = {
   entry: {
-    demo_grid: [
-      '../js/demo',
+    report_grid: [
+      '../js/report',
     ],
   },
   output: {

@@ -20,10 +20,10 @@
 
 declare(strict_types=1);
 
-namespace Module\DemoGrid\Controller\Admin;
+namespace Module\ReportGrid\Controller\Admin;
 
-use Module\DemoGrid\Grid\Definition\Factory\ProductGridDefinitionFactory;
-use Module\DemoGrid\Grid\Filters\ProductFilters;
+use Module\ReportGrid\Grid\Definition\Factory\ProductGridDefinitionFactory;
+use Module\ReportGrid\Grid\Filters\ProductFilters;
 use PrestaShopBundle\Controller\Admin\FrameworkBundleAdminController;
 use PrestaShopBundle\Service\Grid\ResponseBuilder;
 use Symfony\Component\HttpFoundation\RedirectResponse;
@@ -41,14 +41,14 @@ class IndexController extends FrameworkBundleAdminController
      */
     public function indexAction(ProductFilters $filters)
     {
-        $quoteGridFactory = $this->get('demo_grid.grid.factory.products');
+        $quoteGridFactory = $this->get('report_grid.grid.factory.products');
         $quoteGrid = $quoteGridFactory->getGrid($filters);
 
         return $this->render(
-            '@Modules/demo_grid/views/templates/admin/index.html.twig',
+            '@Modules/report_grid/views/templates/admin/index.html.twig',
             [
                 'enableSidebar' => true,
-                'layoutTitle' => $this->trans('Order listing', 'Modules.Demogrid.Admin'),
+                'layoutTitle' => $this->trans('Order listing', 'Modules.Reportgrid.Admin'),
                 'quoteGrid' => $this->presentGrid($quoteGrid),
             ]
         );
@@ -67,10 +67,10 @@ class IndexController extends FrameworkBundleAdminController
         $responseBuilder = $this->get('prestashop.bundle.grid.response_builder');
 
         return $responseBuilder->buildSearchResponse(
-            $this->get('demo_grid.grid.definition.factory.products'),
+            $this->get('report_grid.grid.definition.factory.products'),
             $request,
             ProductGridDefinitionFactory::GRID_ID,
-            'demo_grid_index'
+            'report_grid_index'
         );
     }
 }

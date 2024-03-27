@@ -30,7 +30,7 @@ if (file_exists(__DIR__ . '/vendor/autoload.php')) {
 
 
 
-class Demo_Grid extends Module
+class Report_Grid extends Module
 {
     public function __construct()
     {
@@ -46,14 +46,14 @@ class Demo_Grid extends Module
          
         
 
-        $this->name = 'demo_grid';
+        $this->name = 'report_grid';
         $this->author = 'PrestaShop';
         $this->version = '1.0.3';
         $this->ps_versions_compliancy = ['min' => '1.7.7', 'max' => _PS_VERSION_];
 
         parent::__construct();
 
-        $this->displayName = $this->l('Demo grid');
+        $this->displayName = $this->l('Report grid');
         $this->description = $this->l('Demonstration of Grid in PrestaShop');
     }
 
@@ -61,7 +61,7 @@ class Demo_Grid extends Module
     {
         
         Tools::redirectAdmin(
-            $this->context->link->getAdminLink('AdminDemoGrid')
+            $this->context->link->getAdminLink('AdminReportGrid')
         );
     }
     

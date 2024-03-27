@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <module>
-    <name>demo_grid</name>
-    <displayName><![CDATA[Demo grid]]></displayName>
+    <name>report_grid</name>
+    <displayName><![CDATA[Report grid]]></displayName>
     <version><![CDATA[1.0.1]]></version>
     <description><![CDATA[Demonstration of Grid in PrestaShop]]></description>
     <author><![CDATA[PrestaShop]]></author>

@@ -6,5 +6,5 @@ $vendorDir = dirname(__DIR__);
 $baseDir = dirname($vendorDir);
 
 return array(
-    'Module\\DemoGrid\\' => array($baseDir . '/src'),
+    'Module\\ReportGrid\\' => array($baseDir . '/src'),
 );

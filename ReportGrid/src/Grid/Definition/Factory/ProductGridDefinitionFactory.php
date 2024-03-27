@@ -20,7 +20,7 @@
 
 declare(strict_types=1);
 
-namespace Module\DemoGrid\Grid\Definition\Factory;
+namespace Module\ReportGrid\Grid\Definition\Factory;
 
 
 use PrestaShop\PrestaShop\Core\Grid\Column\ColumnCollection;
@@ -38,13 +38,6 @@ use PrestaShopBundle\Form\Admin\Type\NumberMinMaxFilterType;
 use PrestaShopBundle\Form\Admin\Type\DateRangeType;
 use PrestaShopBundle\Form\Admin\Type\SearchAndResetType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
-
-// require_once(dirname(__FILE__,7).'/modules/demo_grid/php/getDateFormat.php');
-
-// $dateFormatFactory = new DateFormatFactory();
-
-// $dateFormat = $dateFormatFactory->getDateFormating();
-
 
 class ProductGridDefinitionFactory extends AbstractGridDefinitionFactory
 {
@@ -68,7 +61,7 @@ class ProductGridDefinitionFactory extends AbstractGridDefinitionFactory
      */
     protected function getName()
     {
-        return $this->trans('Orders', [], 'Modules.Demogrid.Admin');
+        return $this->trans('Orders', [], 'Modules.Reportgrid.Admin');
     }
 
     /**
@@ -94,7 +87,7 @@ class ProductGridDefinitionFactory extends AbstractGridDefinitionFactory
             )
             ->add(
                 (new DataColumn('reference'))
-                ->setName($this->trans('Reference', [], 'Modules.Demogrid.Admin'))
+                ->setName($this->trans('Reference', [], 'Modules.Reportgrid.Admin'))
                     ->setOptions([
                         'field' => 'reference',
                         'sortable' => true
@@ -102,7 +95,7 @@ class ProductGridDefinitionFactory extends AbstractGridDefinitionFactory
             )
            ->add(
                 (new DataColumn('total_paid'))
-                ->setName($this->trans('Amount', [], 'Modules.Demogrid.Admin'))
+                ->setName($this->trans('Amount', [], 'Modules.Reportgrid.Admin'))
                     ->setOptions([
                         'field' => 'total_paid',
                     ])
@@ -119,7 +112,7 @@ class ProductGridDefinitionFactory extends AbstractGridDefinitionFactory
             //  )
             ->add(
                 (new DataColumn('invoice_date'))
-                ->setName($this->trans('Date', [], 'Modules.Demogrid.Admin'))
+                ->setName($this->trans('Date', [], 'Modules.Reportgrid.Admin'))
                     ->setOptions([
                         'field' => 'invoice_date',
                     ])
@@ -133,7 +126,7 @@ class ProductGridDefinitionFactory extends AbstractGridDefinitionFactory
             )
             ->add(
                 (new DataColumn('name'))
-                    ->setName($this->trans('Status', [], 'Modules.Demogrid.Admin'))
+                    ->setName($this->trans('Status', [], 'Modules.Reportgrid.Admin'))
                     ->setOptions([
                         'field' => 'name',
                     ])
@@ -218,7 +211,7 @@ class ProductGridDefinitionFactory extends AbstractGridDefinitionFactory
                         'reset_route_params' => [
                             'filterId' => self::GRID_ID,
                         ],
-                        'redirect_route' => 'demo_grid_index',
+                        'redirect_route' => 'report_grid_index',
                     ])
                     ->setAssociatedColumn('actions')
             )

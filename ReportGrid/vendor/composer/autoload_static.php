@@ -9,12 +9,12 @@ class ComposerStaticInitd3435780e1644d7a8e64039f24a2bbdb
     public static $prefixLengthsPsr4 = array (
         'M' => 
         array (
-            'Module\\DemoGrid\\' => 16,
+            'Module\\ReportGrid\\' => 16,
         ),
     );
 
     public static $prefixDirsPsr4 = array (
-        'Module\\DemoGrid\\' => 
+        'Module\\ReportGrid\\' => 
         array (
             0 => __DIR__ . '/../..' . '/src',
         ),
