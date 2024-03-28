@@ -129,7 +129,7 @@ class ProductQueryBuilder extends AbstractDoctrineQueryBuilder
         $qb->setParameter('date_form', '%'.str_replace('/','/%',$this->dateFormatFull));
 
         $qb
-            ->select('o.`id_order`, o.`reference`, CONCAT(:id_curr, FORMAT(o.`total_paid`, 2, :id_iso )) as total_paid, DATE_FORMAT(o.`invoice_date`, :date_form) as invoice_date, o.`current_state`')
+            ->select('o.`id_order`, o.`reference`, CONCAT(:id_curr, FORMAT(o.`total_paid`, 2, :id_iso )) as total_paid, DATE_FORMAT(o.`date_add`, :date_form) as invoice_date, o.`current_state`')
             ->addSelect('ps.`name`');
 
         $this->searchCriteriaApplicator
