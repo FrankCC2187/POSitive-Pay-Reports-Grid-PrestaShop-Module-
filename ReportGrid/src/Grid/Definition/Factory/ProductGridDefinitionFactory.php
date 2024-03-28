@@ -95,6 +95,12 @@ class ProductGridDefinitionFactory extends AbstractGridDefinitionFactory
                         'field' => 'invoice_date',
                     ])
             )
+            ->add((new DateTimeColumn('invoice_date'))
+                ->setName($this->trans('Date', [], 'Admin.Global'))
+                ->setOptions([
+                    'field' => 'invoice_date'
+                ])
+            )
             ->add(
                 (new DataColumn('name'))
                     ->setName($this->trans('Status', [], 'Modules.Reportgrid.Admin'))
@@ -173,6 +179,17 @@ class ProductGridDefinitionFactory extends AbstractGridDefinitionFactory
                         ],
                     ])
                     ->setAssociatedColumn('name')
+            )
+            ->add(
+                (new Filter('actions', SearchAndResetType::class))
+                    ->setTypeOptions([
+                        'reset_route' => 'report_grid_search',
+                        'reset_route_params' => [
+                            'filterId' => 'order',
+                        ],
+                        'redirect_route' => 'report_grid_index',
+                    ])
+                    ->setAssociatedColumn('actions')
             );
     }
 }
