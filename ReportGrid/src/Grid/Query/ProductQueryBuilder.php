@@ -168,16 +168,10 @@ class ProductQueryBuilder extends AbstractDoctrineQueryBuilder
                 'ps',
                 'ps.`id_order_state` = o.`current_state`'
             )
-            /**->left(
-                'o',
-                $this->dbPrefix . 'order_state_lang',
-                'ps',
-                'ps.`id_order_state` = o.`current_state`'
-            )*/
-            
-        //    ->andWhere('o.`module`=positivepayment')
+            ->where('o.`module`= :positivepayment')
         ;
         
+        $qb->setParameter('positivepayment', 'positivepayment');
         $sqlFilters = new SqlFilters();
         $sqlFilters
             ->addFilter(

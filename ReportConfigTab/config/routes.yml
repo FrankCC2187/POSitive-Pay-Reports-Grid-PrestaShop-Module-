@@ -1,19 +1,5 @@
 # @see https://devdocs.prestashop-project.org/1.7/modules/concepts/controllers/admin-controllers/#how-to-map-an-action-of-your-controller-to-a-uri
-report_grid_index:
-    path: /report-grid
-    methods: [GET]
-    defaults:
-        _controller: 'Module\ReportControllerTabs\Controller\Admin\ConfigureController::indexAction'
-        _legacy_controller: 'AdminReportGrid'
-        _legacy_link: 'AdminReportGrid'
 
-report_grid_search:
-    path: /report-grid
-    methods: [POST]
-    defaults:
-        _controller: 'Module\ReportControllerTabs\Controller\Admin\ConfigureController::searchAction'
-        _legacy_controller: 'AdminReportGrid'
-        _legacy_link: 'AdminReportGrid:search'
 ps_controller_tabs_configure:
     path: /report-grid
     methods: [GET]
