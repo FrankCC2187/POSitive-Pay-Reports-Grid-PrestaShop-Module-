@@ -207,18 +207,15 @@ class ProductQueryBuilder extends AbstractDoctrineQueryBuilder
                     $qb->setParameter('price_max', $filter['max_field']);
                 }
             }
-            if ('invoice_date' === $filterName) {
-                $qb->andWhere('o.invoice_date >= :invoice_date AND o.invoice_date <= :date_to');
-                $qb->setParameter('invoice_date', sprintf('%s 0:0:0', $filter['from']));
-                $qb->setParameter('date_to', sprintf('%s 23:59:59', $filter['to']));
 
+            if ('invoice_date' === $filterName) {
                 if (isset($filter['from'])) {
-                    $qb->andWhere('o.invoice_date >= :invoice_date');
-                    $qb->setParameter('invoice_date', sprintf('%s 0:0:0', $filter['from']));
+                    $qb->andWhere('o.date_add >= :date_from');
+                    $qb->setParameter('date_from', sprintf('%s 0:0:0', $filter['from']));
                 }
 
                 if (isset($filter['to'])) {
-                    $qb->andWhere('o.invoice_date <= :date_to');
+                    $qb->andWhere('o.date_add <= :date_to');
                     $qb->setParameter('date_to', sprintf('%s 23:59:59', $filter['to']));
                 }
 
