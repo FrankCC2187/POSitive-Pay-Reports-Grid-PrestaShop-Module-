@@ -42,11 +42,6 @@ use Symfony\Component\Form\Extension\Core\Type\TextType;
 class ProductGridDefinitionFactory extends AbstractGridDefinitionFactory
 {
     const GRID_ID = 'order';
-    // public function __construct(
-    //     Context $context
-    // ) {
-    //     parent::__construct($context, $translator);
-    // }
 
     /**
      * {@inheritdoc}
@@ -71,13 +66,6 @@ class ProductGridDefinitionFactory extends AbstractGridDefinitionFactory
    
     protected function getColumns()
     {
-        
-        $dateFormat = array_key_exists('stringdate', $_COOKIE) ? $_COOKIE['stringdate'] : 'mm/d';
-
-        //$context = Context::getContext();
-        // $dateformat = new DateFormatFactory();
-        // $format= $dateformat->getDateFormating();
-        //$dateFormat = $this->context->language->date_format_lite;
         return (new ColumnCollection())
             ->add(
                 (new DataColumn('id_order'))
@@ -100,29 +88,12 @@ class ProductGridDefinitionFactory extends AbstractGridDefinitionFactory
                         'field' => 'total_paid',
                     ])
             )
-            //  ->add(
-            //      'total_paid',
-            //      FormType\MoneyType::class,
-            //      [
-            //          'required' => false,
-            //          'mapped' => false,
-            //          'label' => $this->translator->trans('Price (tax incl.)', [], 'Admin.Catalog.Feature'),
-            //          'currency' => 'USD',
-            //      ]
-            //  )
             ->add(
                 (new DataColumn('invoice_date'))
                 ->setName($this->trans('Date', [], 'Modules.Reportgrid.Admin'))
                     ->setOptions([
                         'field' => 'invoice_date',
                     ])
-            )
-            ->add((new DateTimeColumn('invoice_date'))
-                ->setName($this->trans('Date', [], 'Admin.Global'))
-                ->setOptions([
-                    'field' => 'invoice_date',
-                    'format' => $dateFormat,
-                ])
             )
             ->add(
                 (new DataColumn('name'))
@@ -202,21 +173,6 @@ class ProductGridDefinitionFactory extends AbstractGridDefinitionFactory
                         ],
                     ])
                     ->setAssociatedColumn('name')
-            )
-         
-            ->add(
-                (new Filter('actions', SearchAndResetType::class))
-                    ->setTypeOptions([
-                        'reset_route' => 'admin_common_reset_search_by_filter_id',
-                        'reset_route_params' => [
-                            'filterId' => self::GRID_ID,
-                        ],
-                        'redirect_route' => 'report_grid_index',
-                    ])
-                    ->setAssociatedColumn('actions')
-            )
-            
-                       
-        ;
+            );
     }
 }

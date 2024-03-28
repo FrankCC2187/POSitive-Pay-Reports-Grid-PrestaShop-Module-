@@ -62,6 +62,21 @@ class ProductQueryBuilder extends AbstractDoctrineQueryBuilder
     private $contextShopGroupId;
 
     /**
+     * @var string
+     */
+    private $currencySign;
+
+    /**
+     * @var string
+     */
+    private $currencyIsoCode;
+
+    /**
+     * @var string
+     */
+    private $dateFormatFull;
+
+    /**
      * @var DoctrineFilterApplicatorInterface
      */
     private $filterApplicator;
@@ -79,6 +94,9 @@ class ProductQueryBuilder extends AbstractDoctrineQueryBuilder
         int $contextShopId,
         int $contextShopGroupId,
         bool $isStockSharingBetweenShopGroupEnabled,
+        string $currencySign,
+        string $currencyIsoCode,
+        string $dateFormatFull,
         DoctrineFilterApplicatorInterface $filterApplicator,
         Configuration $configuration
     ) {
@@ -90,6 +108,9 @@ class ProductQueryBuilder extends AbstractDoctrineQueryBuilder
         $this->contextShopGroupId = $contextShopGroupId;
         $this->filterApplicator = $filterApplicator;
         $this->configuration = $configuration;
+        $this->currencySign = $currencySign;
+        $this->$currencyIsoCode = $currencyIsoCode;
+        $this->dateFormatFull = $dateFormatFull;
     }
 
     /**
@@ -100,17 +121,20 @@ class ProductQueryBuilder extends AbstractDoctrineQueryBuilder
         /**select reference AS OrderNumber, id_order as OrderId, total_paid as Amount, invoice_date as Date, current_state as Status 
             from  we7f_orders 
             where module = 'positivepayment'*/
-        $qb = $this->getQueryBuilder($searchCriteria->getFilters());
-        $qb
-            ->select('o.`id_order`, o.`reference`, o.`total_paid`, o.`invoice_date`, o.`current_state`')
-            ->addSelect('ps.`name`')
             
-        ;
+        $qb = $this->getQueryBuilder($searchCriteria->getFilters());
+        
+        $qb->setParameter('id_curr', $this->currencySign);
+        $qb->setParameter('id_iso', $this->currencyIsoCode);
+        $qb->setParameter('date_form', '%'.str_replace('/','/%',$this->dateFormatFull));
+
+        $qb
+            ->select('o.`id_order`, o.`reference`, CONCAT(:id_curr, FORMAT(o.`total_paid`, 2, :id_iso )) as total_paid, DATE_FORMAT(o.`invoice_date`, :date_form) as invoice_date, o.`current_state`')
+            ->addSelect('ps.`name`');
 
         $this->searchCriteriaApplicator
             ->applyPagination($searchCriteria, $qb)
-            ->applySorting($searchCriteria, $qb)
-        ;
+            ->applySorting($searchCriteria, $qb);
 
         return $qb;
     }
