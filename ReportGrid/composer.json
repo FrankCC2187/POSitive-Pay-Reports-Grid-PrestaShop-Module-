@@ -1,9 +1,9 @@
 {
-    "name": "prestashop/reportgrid",
+    "name": "opsuite/reportgrid",
     "license": "AFL-3.0",
     "authors": [
         {
-            "name": "PrestaShop Core Team"
+            "name": "OpSuite Team"
         }
     ],
     "autoload": {

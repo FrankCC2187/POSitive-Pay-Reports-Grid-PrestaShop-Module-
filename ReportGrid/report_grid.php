@@ -34,27 +34,16 @@ class Report_Grid extends Module
 {
     public function __construct()
     {
-        //$this->context->language->date_format_lite;
-
-        // $cookie = array_key_exists('stringdate', $_COOKIE) ? $_COOKIE['stringdate'] : '';
-        // if(empty($this->$cookie))
-        // {
-        //     echo setcookie('stringdate',Context::context()->language->date_format_lite,2147483647,'/');
-        // }
-        // $cookie = $this->context->cookie;
-        // $cookie->stringdate = 'm/d/Y';
-         
-        
-
         $this->name = 'report_grid';
-        $this->author = 'PrestaShop';
-        $this->version = '1.0.3';
+        $this->author = 'OpSuite';
+        $this->version = '1.0.4';
         $this->ps_versions_compliancy = ['min' => '1.7.7', 'max' => _PS_VERSION_];
 
         parent::__construct();
 
-        $this->displayName = $this->l('Report grid');
-        $this->description = $this->l('Demonstration of Grid in PrestaShop');
+        $this->displayName = $this->l('OpSuite Payment Report');
+        $this->description = $this->l('Report displaying orders created using PositivePayments');
+
     }
 
     public function getContent()
