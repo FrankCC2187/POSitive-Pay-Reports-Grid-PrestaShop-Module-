@@ -183,9 +183,9 @@ class ProductGridDefinitionFactory extends AbstractGridDefinitionFactory
             ->add(
                 (new Filter('actions', SearchAndResetType::class))
                     ->setTypeOptions([
-                        'reset_route' => 'report_grid_search',
+                        'reset_route' => 'admin_common_reset_search_by_filter_id',
                         'reset_route_params' => [
-                            'filterId' => 'order',
+                            'filterId' => self::GRID_ID,
                         ],
                         'redirect_route' => 'report_grid_index',
                     ])
