@@ -1,21 +1,18 @@
 {
-  "name": "prestashop/report_grid",
-  "version": "1.0.0",
-  "description": "",
-  "scripts": {
-    "build": "webpack --progress --mode=production",
-    "dev": "webpack --progress --debug --display-chunks --watch --mode=development"
-  },
-  "author": "PrestaShop",
-  "license": "AFL-3.0",
   "devDependencies": {
-    "esbuild-loader": "^2.18.0",
-    "path": "^0.12.7",
-    "terser-webpack-plugin": "^3.0.6",
-    "ts-loader": "^8.0.16",
-    "uglify-save-license": "^0.4.1",
-    "webpack": "^4.41",
-    "webpack-cli": "^3.3.10",
-    "webpack-merge": "^5.7.3"
+    "@webpack-cli/generators": "^3.0.7"
+  },
+  "version": "1.0.0",
+  "description": "My webpack project",
+  "name": "my-webpack-project",
+  "scripts": {
+    "build": "webpack --mode=production --node-env=production",
+    "build:dev": "webpack --mode=development",
+    "build:prod": "webpack --mode=production --node-env=production",
+    "watch": "webpack --watch",
+    "serve": "webpack serve"
+  },
+  "dependencies": {
+    "uglify-js": "^3.17.4"
   }
 }

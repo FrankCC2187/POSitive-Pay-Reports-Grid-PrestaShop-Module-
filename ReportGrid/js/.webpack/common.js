@@ -19,11 +19,11 @@
 
 const path = require('path');
 const webpack = require('webpack');
-const keepLicense = require('uglify-save-license');
+//const keepLicense = require('uglify-save-license');
 const TerserPlugin = require('terser-webpack-plugin');
 const {merge} = require('webpack-merge');
 
-const psRootDir = path.resolve(process.env.PWD, '../../../admin-dev/themes/new-theme/');
+const psRootDir = path.resolve(process.env.PWD, '../../../ps_dev2/opadmin/themes/new-theme/');
 const psJsDir = path.resolve(psRootDir, 'js');
 
 module.exports = {
@@ -34,8 +34,7 @@ module.exports = {
   },
   output: {
     path: path.resolve(__dirname, '../../views'),
-    filename: '[name].bundle.js',
-    publicPath: 'public',
+    filename: '[name].bundle.js'
   },
   // devtool: 'source-map', // uncomment me to build source maps (really slow)
   resolve: {

@@ -17,14 +17,55 @@
  * @license   https://opensource.org/licenses/AFL-3.0 Academic Free License version 3.0
  */
 
-/**
- * Three mode available:
- *  build = production mode
- *  build:analyze = production mode with bundler analyzer
- *  dev = development mode
- */
-module.exports = () => (
-  process.env.NODE_ENV === 'production' ?
-    require('./.webpack/prod.js')() :
-    require('./.webpack/dev.js')()
-);
+const path = require('path');
+const webpack = require('webpack');
+//const keepLicense = require('uglify-save-license');
+//const TerserPlugin = require('terser-webpack-plugin');
+const {merge} = require('webpack-merge');
+
+//const psRootDir = path.resolve(__dirname, '../../../ps_dev2/opadmin/themes/new-theme/');
+const psRootDir = path.resolve('C:/Users/mteposte/Documents/prestashop/admin/themes/new-theme');
+const psJsDir = path.resolve(psRootDir, 'js');
+
+module.exports = {
+  entry: {
+    report_grid: [
+      '../js/report',
+    ],
+  },
+  output: {
+    path: path.resolve(__dirname, '../../views'),
+    filename: '[name].bundle.js'
+  },
+  // devtool: 'source-map', // uncomment me to build source maps (really slow)
+  resolve: {
+    extensions: ['.js', '.ts'],
+    alias: {
+      '@PSJs': psJsDir,
+      '@app': psJsDir + '/app',
+      '@components': psJsDir + '/components',
+    },
+  },
+  module: {
+    rules: [
+      {
+        test: /\.js$/,
+        include: path.resolve(__dirname, 'js'),
+        loader: 'esbuild-loader',
+        options: {
+          loader: 'jsx',
+          target: 'es2015',
+        },
+      },
+      {
+        test: /\.ts?$/,
+        loader: 'ts-loader',
+        options: {
+          onlyCompileBundledFiles: true,
+        },
+        exclude: /node_modules/,
+      },
+    ],
+  },
+  plugins: [],
+}
