@@ -37,7 +37,7 @@ module.exports = {
     ],
   },
   output: {
-    path: path.resolve(__dirname, '../../views'),
+    path: path.resolve(__dirname, '../views'),
     filename: '[name].bundle.js'
   },
   // devtool: 'source-map', // uncomment me to build source maps (really slow)
