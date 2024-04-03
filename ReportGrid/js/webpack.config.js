@@ -19,14 +19,17 @@
 
 const path = require('path');
 const webpack = require('webpack');
-//const keepLicense = require('uglify-save-license');
-//const TerserPlugin = require('terser-webpack-plugin');
 const {merge} = require('webpack-merge');
 
-//const psRootDir = path.resolve(__dirname, '../../../ps_dev2/opadmin/themes/new-theme/');
-const psRootDir = path.resolve('C:/Users/mteposte/Documents/prestashop/admin/themes/new-theme');
-const psJsDir = path.resolve(psRootDir, 'js');
+var psRootDir = '';
+if (process.env.NODE_ENV == 'development') {
+  // Use localpath to build bundle file
+  psRootDir = path.resolve(process.env.npm_config_local_presta_path);
+} else {
+  psRootDir =  path.resolve(__dirname, '../../../opadmin/themes/new-theme/');
+}
 
+const psJsDir = path.resolve(psRootDir, 'js');
 module.exports = {
   entry: {
     report_grid: [
