@@ -38,17 +38,31 @@ class Report_Grid extends Module
         $this->author = 'OpSuite';
         $this->version = '1.0.4';
         $this->ps_versions_compliancy = ['min' => '1.7.7', 'max' => _PS_VERSION_];
-
-        parent::__construct();
-
         $this->displayName = $this->l('OpSuite Payment Report');
         $this->description = $this->l('Report displaying orders created using PositivePayments');
 
+        parent::__construct();
+
+        // See https://devdocs.prestashop.com/1.7/modules/concepts/controllers/admin-controllers/tabs/
+        $tabNames = [];
+        foreach (Language::getLanguages(true) as $lang) {
+            $tabNames[$lang['locale']] = $this->trans('Positive Payment Report', [], 'Modules.Reportcontrollertabs.Admin', $lang['locale']);
+        }
+        
+        $this->tabs = [
+            [
+                'route_name' => 'ps_controller_tabs_configure',
+                'class_name' => 'AdminReportGrid',
+                'visible' => true,
+                'name' => $tabNames,
+                'icon' => 'grid_on',
+                'parent_class_name' => 'SELL'
+            ],
+        ];
     }
 
     public function getContent()
     {
-        
         Tools::redirectAdmin(
             $this->context->link->getAdminLink('AdminReportGrid')
         );

@@ -55,7 +55,7 @@ class reportcontrollertabs extends Module
                 'visible' => true,
                 'name' => $tabNames,
                 'icon' => 'grid_on',
-                'parent_class_name' => 'SELL',
+                'parent_class_name' => 'MORE',
             ],
         ];
     }

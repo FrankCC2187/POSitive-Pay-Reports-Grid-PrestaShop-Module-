@@ -14,3 +14,11 @@ report_grid_search:
         _controller: 'Module\ReportGrid\Controller\Admin\IndexController::searchAction'
         _legacy_controller: 'ReportGrid'
         _legacy_link: 'ReportGrid:search'
+
+ps_controller_tabs_configure:
+    path: /report-grid
+    methods: [GET]
+    defaults:
+        _controller: 'Module\ReportGrid\Controller\Admin\IndexController::indexAction'
+        _legacy_controller: 'AdminReportGrid'
+        _legacy_link: 'AdminReportGrid'
