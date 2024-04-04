@@ -17,7 +17,7 @@
                   </div>
                   <div style="display: inline-flex;">
                     <button type="submit" value="rotateButton" name="rotateButton" class="btn btn-default pull-right" {if {$hideRotateButton} == 1} style="display:none;" "{/if}">
-                        <i class="process-icon-loading"></i>
+                        <i class="process-icon-reset"></i>
                         {l s="Rotate Keys" mod="positivepayment"}
                     </button>
                   </div>

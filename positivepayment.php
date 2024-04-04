@@ -55,7 +55,7 @@ class PositivePayment extends PaymentModule
         $this->bootstrap = true;
         $this->name = 'positivepayment';
         $this->tab = 'payments_gateways';
-        $this->version = '2.0.0';
+        $this->version = '1.0.0';
         $this->author = 'POSitive Technology';
         $this->currencies = true;
         $this->currencies_mode = 'checkbox';

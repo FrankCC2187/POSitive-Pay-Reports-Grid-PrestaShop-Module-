@@ -35,10 +35,11 @@ class Report_Grid extends Module
     public function __construct()
     {
         $this->name = 'report_grid';
-        $this->author = 'OpSuite';
+        $this->author = 'POSitive Technology';
         $this->version = '1.0.4';
+        $this->tab = 'payments_gateways';
         $this->ps_versions_compliancy = ['min' => '1.7.7', 'max' => _PS_VERSION_];
-        $this->displayName = $this->l('OpSuite Payment Report');
+        $this->displayName = $this->l('Positive Payment Report');
         $this->description = $this->l('Report displaying orders created using PositivePayments');
 
         parent::__construct();
