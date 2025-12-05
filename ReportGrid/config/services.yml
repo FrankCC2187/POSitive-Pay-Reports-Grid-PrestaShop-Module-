@@ -1,11 +1,11 @@
 services:
   # Grid services
   report_grid.grid.definition.factory.products:
-    class: 'Module\ReportGrid\Grid\Definition\Factory\ProductGridDefinitionFactory'
+    class: 'Modules\positivepayprestashop\ReportGrid\Grid\Definition\Factory\ProductGridDefinitionFactory'
     parent: 'prestashop.core.grid.definition.factory.abstract_grid_definition'
 
   report_grid.grid.query_builder.order:
-    class: 'Module\ReportGrid\Grid\Query\ProductQueryBuilder'
+    class: 'Modules\positivepayprestashop\ReportGrid\Grid\Query\ProductQueryBuilder'
     parent: 'prestashop.core.grid.abstract_query_builder'
     public: true
     arguments:

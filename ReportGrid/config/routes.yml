@@ -3,7 +3,7 @@ report_grid_index:
     path: /report-grid
     methods: [GET]
     defaults:
-        _controller: 'Module\ReportGrid\Controller\Admin\IndexController::indexAction'
+        _controller: 'Modules\positivepayprestashop\ReportGrid\Controller\Admin\IndexController::indexAction'
         _legacy_controller: 'AdminReportGrid'
         _legacy_link: 'AdminReportGrid'
 
@@ -11,7 +11,7 @@ report_grid_search:
     path: /report-grid
     methods: [POST]
     defaults:
-        _controller: 'Module\ReportGrid\Controller\Admin\IndexController::searchAction'
+        _controller: 'Modules\positivepayprestashop\ReportGrid\Controller\Admin\IndexController::searchAction'
         _legacy_controller: 'ReportGrid'
         _legacy_link: 'ReportGrid:search'
 
@@ -19,6 +19,13 @@ ps_controller_tabs_configure:
     path: /report-grid
     methods: [GET]
     defaults:
-        _controller: 'Module\ReportGrid\Controller\Admin\IndexController::indexAction'
+        _controller: 'Modules\positivepayprestashop\ReportGrid\Controller\Admin\IndexController::indexAction'
+        _legacy_controller: 'AdminReportGrid'
+        _legacy_link: 'AdminReportGrid'
+ps_positivepayment_setting_tab:
+    path: /report-grid
+    methods: [GET]
+    defaults:
+        _controller: 'Modules\positivepayprestashop\ReportGrid\Controller\Admin\IndexController::indexActionSettings'
         _legacy_controller: 'AdminReportGrid'
         _legacy_link: 'AdminReportGrid'

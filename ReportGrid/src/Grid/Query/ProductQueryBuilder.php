@@ -20,7 +20,7 @@
 
 declare(strict_types=1);
 
-namespace Module\ReportGrid\Grid\Query;
+namespace Modules\positivepayprestashop\ReportGrid\Grid\Query;
 
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Query\QueryBuilder;
@@ -118,7 +118,7 @@ class ProductQueryBuilder extends AbstractDoctrineQueryBuilder
      */
     public function getSearchQueryBuilder(SearchCriteriaInterface $searchCriteria): QueryBuilder
     {
-        /**select reference AS OrderNumber, id_order as OrderId, total_paid as Amount, invoice_date as Date, current_state as Status 
+        /**select reference AS OrderNumber, id_order as OrderId, total_paid as Amount, date_add as Date, current_state as Status 
             from  we7f_orders 
             where module = 'positivepayment'*/
             
@@ -129,8 +129,9 @@ class ProductQueryBuilder extends AbstractDoctrineQueryBuilder
         $qb->setParameter('date_form', '%'.str_replace('/','/%',str_replace('H','%H',str_replace(':',':%',$this->dateFormatFull))));
 
         $qb
-            ->select('o.`id_order`, o.`reference`, CONCAT(:id_curr, FORMAT(o.`total_paid`, 2, :id_iso )) as total_paid, DATE_FORMAT(o.`date_add`, :date_form) as invoice_date, o.`current_state`')
-            ->addSelect('ps.`name`');
+            ->select('o.`id_order`, o.`reference`, CONCAT(:id_curr, FORMAT(o.`total_paid`, 2, :id_iso )) as total_paid, DATE_FORMAT(o.`date_add`, :date_form) as date_add, o.`current_state`')
+            ->addSelect('ps.`name`')
+            ->addSelect('op.`transaction_id`');;
 
         $this->searchCriteriaApplicator
             ->applyPagination($searchCriteria, $qb)
@@ -168,6 +169,18 @@ class ProductQueryBuilder extends AbstractDoctrineQueryBuilder
                 'ps',
                 'ps.`id_order_state` = o.`current_state`'
             )
+            ->leftJoin(
+                'o',
+                $this->dbPrefix . 'order_invoice_payment',
+                'oip',
+                'oip.`id_order` = o.`id_order`'
+            )
+            ->leftJoin(
+                'oip',
+                $this->dbPrefix . 'order_payment',
+                'op',
+                'op.`id_order_payment` = oip.`id_order_payment`'
+            )
             ->where('o.`module`= :positivepayment')
         ;
         
@@ -197,6 +210,12 @@ class ProductQueryBuilder extends AbstractDoctrineQueryBuilder
 
                 continue;
             }
+            if ('transaction_id' === $filterName) {
+                $qb->andWhere('op.`transaction_id` LIKE :transaction_id');
+                $qb->setParameter('transaction_id', '%' . $filter . '%');
+
+                continue;
+            }
             if ('total_paid' === $filterName) {
                 if (isset($filter['min_field'])) {
                     $qb->andWhere('o.`total_paid` >= :price_min');
@@ -208,7 +227,7 @@ class ProductQueryBuilder extends AbstractDoctrineQueryBuilder
                 }
             }
 
-            if ('invoice_date' === $filterName) {
+            if ('date_add' === $filterName) {
                 if (isset($filter['from'])) {
                     $qb->andWhere('o.date_add >= :date_from');
                     $qb->setParameter('date_from', sprintf('%s 0:0:0', $filter['from']));

@@ -69,7 +69,7 @@ class PositivePayment extends PaymentModule
             'external',
             'validation',
         ];
-
+        
         parent::__construct();
         
         $checked = (int) Configuration::get('POSITIVEPAYLOGO_CONFIG_OPTION');
@@ -77,6 +77,29 @@ class PositivePayment extends PaymentModule
         $hideRotateButton = 1;
         $this->displayName = $this->l('POSitive Payment Module');
         $this->description = $this->l('Sets up module to enable and receive POSitive Payment');
+        $tabNames = [];
+        foreach (Language::getLanguages(true) as $lang) {
+            $tabNames[$lang['locale']] = $this->trans('Positive Payment Report', [], 'Modules.Reportcontrollertabs.Admin', $lang['locale']);
+            $tabNames[$lang['locale']] = $this->trans('Positive Payment Settings', [], 'Modules.Settingscontrollertabs.Admin', $lang['locale']);
+        }
+        $this->tabs = [
+            [
+                'route_name' => 'ps_controller_tabs_configure',
+                'class_name' => 'AdminReportGrid',
+                'visible' => true,
+                'name' => $tabNames,
+                'icon' => 'grid_on',
+                'parent_class_name' => 'SELL'
+            ],
+            [
+                'route_name' => 'ps_positivepayment_setting_tab',
+                'class_name' => 'AdminReportGrid',
+                'visible' => true,
+                'name' => $tabNames,
+                'icon' => 'tune',
+                'parent_class_name' => 'IMPROVE'
+            ],
+        ];
     }
 
     /**
@@ -235,7 +258,11 @@ class PositivePayment extends PaymentModule
            'checkedLog' =>  (int) Configuration::get('POSITIVEPAY_CONFIG_LOG')
         ));
 
-        return $this->display(__FILE__, 'views/templates/admin/configure.tpl');
+        // return $this->display(__FILE__, 'views/templates/admin/configure.tpl');
+        // Tools::redirectAdmin(
+        //     $this->context->link->getAdminLink('AdminReportGrid')
+        // );
+        return $this->context->link->getAdminLink('AdminReportGrid');
     }
     // Function to log info messages
     protected function logInfo($message)

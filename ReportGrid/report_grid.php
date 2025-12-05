@@ -39,15 +39,15 @@ class Report_Grid extends Module
         $this->version = '1.0.4';
         $this->tab = 'payments_gateways';
         $this->ps_versions_compliancy = ['min' => '1.7.7', 'max' => _PS_VERSION_];
-        $this->displayName = $this->l('Positive Payment Report');
-        $this->description = $this->l('Report displaying orders created using PositivePayments');
+        $this->displayName = $this->l('POSitive Payment Report');
+        $this->description = $this->l('Report displaying orders created using POSitivePayments');
 
         parent::__construct();
 
         // See https://devdocs.prestashop.com/1.7/modules/concepts/controllers/admin-controllers/tabs/
         $tabNames = [];
         foreach (Language::getLanguages(true) as $lang) {
-            $tabNames[$lang['locale']] = $this->trans('Positive Payment Report', [], 'Modules.Reportcontrollertabs.Admin', $lang['locale']);
+            $tabNames[$lang['locale']] = $this->trans('POSitive Payment Report', [], 'Modules.Reportcontrollertabs.Admin', $lang['locale']);
         }
         
         $this->tabs = [

@@ -20,9 +20,9 @@
 
 declare(strict_types=1);
 
-namespace Module\ReportGrid\Grid\Filters;
+namespace Modules\positivepayprestashop\ReportGrid\Grid\Filters;
 
-use Module\ReportGrid\Grid\Definition\Factory\ProductGridDefinitionFactory;
+use Modules\positivepayprestashop\ReportGrid\Grid\Definition\Factory\ProductGridDefinitionFactory;
 use PrestaShop\PrestaShop\Core\Search\Filters;
 
 class ProductFilters extends Filters

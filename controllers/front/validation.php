@@ -56,7 +56,8 @@ class PositivePaymentValidationModuleFrontController extends ModuleFrontControll
                 ]
             ));
         }
-
+        
+        $transactionId = htmlspecialchars($_COOKIE["authVariable"]);
         $this->module->validateOrder(
             (int) $this->context->cart->id,
             (int) $this->getOrderState(),
@@ -64,7 +65,7 @@ class PositivePaymentValidationModuleFrontController extends ModuleFrontControll
             $this->getOptionName(),
             null,
             [
-                'transaction_id' => Tools::passwdGen(), // Should be retrieved from your Payment response
+                'transaction_id' => $transactionId, 
             ],
             (int) $this->context->currency->id,
             false,

@@ -20,10 +20,10 @@
 
 declare(strict_types=1);
 
-namespace Module\ReportGrid\Controller\Admin;
+namespace Modules\positivepayprestashop\ReportGrid\Controller\Admin;
 
-use Module\ReportGrid\Grid\Definition\Factory\ProductGridDefinitionFactory;
-use Module\ReportGrid\Grid\Filters\ProductFilters;
+use Modules\positivepayprestashop\ReportGrid\Grid\Definition\Factory\ProductGridDefinitionFactory;
+use Modules\positivepayprestashop\ReportGrid\Grid\Filters\ProductFilters;
 use PrestaShopBundle\Controller\Admin\FrameworkBundleAdminController;
 use PrestaShopBundle\Service\Grid\ResponseBuilder;
 use Symfony\Component\HttpFoundation\RedirectResponse;
@@ -46,6 +46,18 @@ class IndexController extends FrameworkBundleAdminController
 
         return $this->render(
             '@Modules/report_grid/views/templates/admin/index.html.twig',
+            [
+                'enableSidebar' => true,
+                'layoutTitle' => $this->trans('Order listing', 'Modules.Reportgrid.Admin'),
+                'quoteGrid' => $this->presentGrid($quoteGrid),
+            ]
+        );
+    }
+    public function indexActionSetting(ProductFilters $filters)
+    {
+        return $this->render(
+            
+            '@Modules/positivepayprestashop/views/templates/admin',
             [
                 'enableSidebar' => true,
                 'layoutTitle' => $this->trans('Order listing', 'Modules.Reportgrid.Admin'),

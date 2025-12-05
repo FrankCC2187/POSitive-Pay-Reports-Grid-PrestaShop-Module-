@@ -20,7 +20,7 @@
 
 declare(strict_types=1);
 
-namespace Module\ReportGrid\Grid\Definition\Factory;
+namespace Modules\positivepayprestashop\ReportGrid\Grid\Definition\Factory;
 
 
 use PrestaShop\PrestaShop\Core\Grid\Column\ColumnCollection;
@@ -89,23 +89,24 @@ class ProductGridDefinitionFactory extends AbstractGridDefinitionFactory
                     ])
             )
             ->add(
-                (new DataColumn('invoice_date'))
+                (new DataColumn('date_add'))
                 ->setName($this->trans('Date', [], 'Modules.Reportgrid.Admin'))
                     ->setOptions([
-                        'field' => 'invoice_date',
+                        'field' => 'date_add',
                     ])
-            )
-            ->add((new DateTimeColumn('invoice_date'))
-                ->setName($this->trans('Date', [], 'Admin.Global'))
-                ->setOptions([
-                    'field' => 'invoice_date'
-                ])
             )
             ->add(
                 (new DataColumn('name'))
                     ->setName($this->trans('Status', [], 'Modules.Reportgrid.Admin'))
                     ->setOptions([
                         'field' => 'name',
+                    ])
+            )
+            ->add(
+                (new DataColumn('transaction_id'))
+                    ->setName($this->trans('Auth Code', [], 'Modules.Reportgrid.Admin'))
+                    ->setOptions([
+                        'field' => 'transaction_id',
                     ])
             )
             ->add(
@@ -164,11 +165,11 @@ class ProductGridDefinitionFactory extends AbstractGridDefinitionFactory
                     ])
                     ->setAssociatedColumn('total_paid')
             )
-            ->add((new Filter('invoice_date', DateRangeType::class))
+            ->add((new Filter('date_add', DateRangeType::class))
                 ->setTypeOptions([
                     'required' => false,
                 ])
-                ->setAssociatedColumn('invoice_date')
+                ->setAssociatedColumn('date_add')
             )
             ->add(
                 (new Filter('name', TextType::class))
@@ -179,6 +180,16 @@ class ProductGridDefinitionFactory extends AbstractGridDefinitionFactory
                         ],
                     ])
                     ->setAssociatedColumn('name')
+            )
+            ->add(
+                (new Filter('transaction_id', TextType::class))
+                    ->setTypeOptions([
+                        'required' => false,
+                        'attr' => [
+                            'placeholder' => $this->trans('Auth Code', [], 'Admin.Global'),
+                        ],
+                    ])
+                    ->setAssociatedColumn('transaction_id')
             )
             ->add(
                 (new Filter('actions', SearchAndResetType::class))

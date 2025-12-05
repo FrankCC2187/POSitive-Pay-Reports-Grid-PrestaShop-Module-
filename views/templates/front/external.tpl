@@ -150,9 +150,12 @@
             if (response.Status == "Approved") {
                 var orderId = document.getElementById("orderNumber").textContent; 
                 var approvalString = 'Approved Transaction, AuthCode: ' + response.AuthCode + ', Presta OrderId: ' + orderId + ', RefNo:' + response.RefNo;
-                logInfo(approvalString)
-                var submitButton = document.getElementById("submitPayment");
-                submitButton.click();
+                logInfo(approvalString, response.AuthCode);
+                // let logging finish, not always necessary but prevents locks that make order processing take long
+                setTimeout(function() {
+                    var submitButton = document.getElementById("submitPayment");
+                    submitButton.click();
+                }, 1000);
             } else {
                 document.getElementById('payment_errors').innerHTML = response.Status;
                 document.getElementById('pay_button').disabled = false;
@@ -165,12 +168,13 @@
             var error = responseOrigin + ': ' +  'Status - ' + responseStatus + "<br />" + xhr.responseJSON.Message;
             document.getElementById('payment_errors').innerHTML = error;
             document.getElementById('pay_button').disabled = false;
+            logInfo(xhr.responseText);
         });    
     };
     </script>
 
     <script>
-    function logInfo(message)
+    function logInfo(message, secondVar ='')
     {
         $.ajax({
             type: 'GET',
@@ -180,6 +184,7 @@
             {
                 ajax : true,
                 variable_1 : message,
+                variable_2 : secondVar,
                 action : 'logInfo',
             },
             success: function (obj, textstatus) {
